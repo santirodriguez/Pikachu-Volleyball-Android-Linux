@@ -1,5 +1,7 @@
 # Resource provenance
 
+See [license scope](../LICENSE.md), [credits](../CREDITS.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
 Inventory at `e254a82` (3.0.2). The revisions below are the earliest
 observed entries for the tracked paths, following renames. They identify
 where to investigate authorship and permissions. An import, a generated

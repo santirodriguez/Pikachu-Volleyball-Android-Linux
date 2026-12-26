@@ -29,7 +29,7 @@ extern char **environ;
 #define LOGICAL_WIDTH 432
 #define LOGICAL_HEIGHT 304
 
-static const char *kWindowTitle = "Pikachu Volleyball for Linux";
+static const char *kWindowTitle = "Pikachu Volleyball";
 
 typedef struct NativeRuntime {
   JSRuntime *runtime;
@@ -644,7 +644,7 @@ static bool js_array_length(JSContext *context, JSValueConst array,
 static bool is_allowed_external_url(const char *url) {
   static const char *allowed[] = {
       "https://santiagorodriguez.com",
-      "https://github.com/santirodriguez/pikachu-volleyball",
+      "https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux",
       "https://github.com/gorisanson/pikachu-volleyball",
   };
   for (size_t index = 0; index < sizeof(allowed) / sizeof(allowed[0]);
@@ -1413,12 +1413,12 @@ static bool run_self_test(NativeRuntime *state) {
 
   if (!is_allowed_external_url("https://santiagorodriguez.com") ||
       !is_allowed_external_url(
-          "https://github.com/santirodriguez/pikachu-volleyball") ||
+          "https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux") ||
       !is_allowed_external_url(
           "https://github.com/gorisanson/pikachu-volleyball") ||
       is_allowed_external_url("https://santiagorodriguez.com.evil.test") ||
       is_allowed_external_url(
-          "https://github.com/santirodriguez/pikachu-volleyball?x=1") ||
+          "https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux?x=1") ||
       is_allowed_external_url("file:///tmp/pikachu")) {
     fprintf(stderr, "Native external URL allowlist contract failed\n");
     return false;

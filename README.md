@@ -2,10 +2,10 @@
   <img src="src/resources/assets/images/IDI_PIKAICON-1_gap_filled_192.png" width="96" alt="Pikachu Volleyball icon">
 </p>
 
-<h1 align="center">Pikachu Volleyball for Linux</h1>
+<h1 align="center">Pikachu Volleyball - Android &amp; Linux Edition</h1>
 
 <p align="center">
-  <strong>Play the beach-volleyball classic on Linux, Android or the web.</strong>
+  <strong>Play offline on Android and Linux, or start a match in your browser.</strong>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/santirodriguez/pikachu-volleyball/releases"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux-AppImage-F7C948?style=for-the-badge&logo=linux&logoColor=111827"></a>
+  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux-AppImage-F7C948?style=for-the-badge&logo=linux&logoColor=111827"></a>
   <a href="#android-apk"><img alt="Android APK" src="https://img.shields.io/badge/Android-APK-24734B?style=for-the-badge&logo=android&logoColor=white"></a>
   <img alt="Source version 3.1.0" src="https://img.shields.io/badge/Version-3.1.0-E63946?style=for-the-badge">
   <img alt="Six languages" src="https://img.shields.io/badge/Languages-6-4EA8DE?style=for-the-badge">
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/santirodriguez/Pikachu-Volleyball/releases/latest">View the latest published release</a></strong>
+  <strong><a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases">Browse releases</a></strong>
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 
 When I was a kid, simple, joyful games like this one became part of my way into the Pokémon world: colorful, welcoming and endlessly replayable.
 
-This edition is simply my way of looking after a game I remember fondly. The original feel stays at the center, while the interface, controls and Linux desktop experience receive the care they deserve.
+This edition is simply my way of looking after a game I remember fondly. The original feel stays at the center, while the interface, controls and native apps receive the care they deserve.
 
 > Some childhood games are always worth one more match.
 
@@ -59,8 +59,11 @@ This edition is simply my way of looking after a game I remember fondly. The ori
 
 ## Download
 
+This independent repository continues the [previous edition](https://github.com/santirodriguez/Pikachu-Volleyball).
+For versions through 3.0.2, use the [original Linux downloads and checksums](https://github.com/santirodriguez/Pikachu-Volleyball/releases).
+
 This source tree targets [3.1.0](docs/releases/v3.1.0.md). Check the assets on
-[GitHub Releases](https://github.com/santirodriguez/Pikachu-Volleyball/releases)
+[GitHub Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)
 for published builds. Use checksums from the same release as your download.
 
 ### Android APK
@@ -74,7 +77,7 @@ Preview installations keep their own settings and can stay installed.
 
 ### Linux AppImage
 
-1. Open [GitHub Releases](https://github.com/santirodriguez/pikachu-volleyball/releases).
+1. Open [GitHub Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases).
 2. Download the latest `.AppImage` for `x86_64` and `SHA256SUMS.txt`.
 3. Verify the checksum, allow the AppImage to run as a program and open it.
 
@@ -136,6 +139,8 @@ browser; the Linux AppImage remains the primary desktop download.
 
 ## Credits
 
+[Project history](CREDITS.md) · [License scope](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
 **Pikachu Volleyball (1997)** was created by SACHI SOFT / SAWAYAKAN Programmers and Satoshi Takenouchi. Thank you for making the wonderfully simple classic that started everything.
 
 The browser foundation comes from [Kyutae Lee’s JavaScript reverse-engineering reimplementation](https://github.com/gorisanson/pikachu-volleyball). This edition would not exist without that careful work.
@@ -171,6 +176,7 @@ npm run build:desktop:linux
 
 - [Game presentation and graphical extension guide](docs/game-presentation-extension-guide.md)
 - [Control binding extension guide](docs/control-binding-extension-guide.md)
+- [Edition release checklist](docs/edition-release.md)
 - [v3 manual AppImage QA checklist](docs/v3-manual-qa.md)
 - [v3 release-readiness evidence](docs/v3-release-readiness.md)
 

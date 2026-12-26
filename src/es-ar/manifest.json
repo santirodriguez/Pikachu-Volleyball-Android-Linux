@@ -1,6 +1,8 @@
 {
-  "name": "Pikachu Volleyball for Linux",
+  "name": "Pikachu Volleyball",
   "short_name": "Pika Vóley",
+  "lang": "es-ar",
+  "description": "Jugá a Pikachu Volleyball en Android, Linux o la web.",
   "icons": [
     {
       "src": "../resources/assets/images/IDI_PIKAICON-1_gap_filled.png",

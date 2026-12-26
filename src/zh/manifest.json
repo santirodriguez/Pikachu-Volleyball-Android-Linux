@@ -1,6 +1,8 @@
 {
-  "name": "Pikachu Volleyball for Linux",
+  "name": "Pikachu Volleyball",
   "short_name": "皮球",
+  "lang": "zh",
+  "description": "在 Android、Linux 或网页上玩皮卡丘排球。",
   "icons": [
     {
       "src": "../resources/assets/images/IDI_PIKAICON-1_gap_filled.png",

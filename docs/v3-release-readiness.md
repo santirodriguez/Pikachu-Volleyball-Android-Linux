@@ -2,6 +2,8 @@
 
 ## Current reusable gate
 
+See the [edition release checklist](edition-release.md) for both platforms.
+
 Run the existing **Release Candidate Readiness** workflow on the exact current
 candidate branch head. Compare against `main` and the regression suite. The
 `v3-restart` phases below document earlier work. Record run, source

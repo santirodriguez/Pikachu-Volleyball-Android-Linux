@@ -1,6 +1,8 @@
 {
-  "name": "Pikachu Volleyball for Linux",
+  "name": "Pikachu Volleyball",
   "short_name": "피카츄 배구",
+  "lang": "ko",
+  "description": "Android, Linux 또는 웹에서 피카츄 배구를 즐겨 보세요.",
   "icons": [
     {
       "src": "../resources/assets/images/IDI_PIKAICON-1_gap_filled.png",

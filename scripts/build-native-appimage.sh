@@ -293,7 +293,7 @@ chmod 0755 "$APPDIR/AppRun"
 cat > "$APPDIR/pikachu-volleyball-native.desktop" <<'DESKTOP_ENTRY'
 [Desktop Entry]
 Type=Application
-Name=Pikachu Volleyball for Linux
+Name=Pikachu Volleyball
 Exec=pikachu-volleyball-native
 Icon=pikachu-volleyball-native
 Categories=Game;

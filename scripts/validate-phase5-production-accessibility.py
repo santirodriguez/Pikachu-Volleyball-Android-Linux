@@ -6,7 +6,7 @@ import time
 
 import pyatspi
 
-WINDOW_NAME = "Pikachu Volleyball for Linux"
+WINDOW_NAME = "Pikachu Volleyball"
 TIMEOUT_SECONDS = 20.0
 
 

@@ -64,7 +64,9 @@ under the release ID. Verify the final certificate before delivery.
 Pull requests targeting main build and verify an unsigned APK after
 the quality checks pass. This job has no signing step or artifact upload.
 
-Run Android candidate on main as the repository owner. Select verify
+Run Android candidate on main as the repository owner in
+`santirodriguez/Pikachu-Volleyball-Android-Linux`. Repository secrets
+must be configured separately in the new repository. Select verify
 and supply the full reviewed commit SHA. This mode uploads nothing.
 Review the unsigned SHA-256 in the summary and compare it with an
 independent build. After redistribution and signing approval, rerun

@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Santiago Rodriguez -->
+# Verifying an edition release
+
+1. Identify the source revision. Compare the candidate branch with the intended
+   base and record the full commit hash in the review. Confirm the version in
+   the package, lockfile, release notes and each localized history.
+2. Run the pull request checks. Review the unsigned Android package and its
+   application ID, version code, permissions, target architectures and alignment.
+   Confirm the production ID differs from the preview ID.
+3. Run Release Candidate Readiness on the reviewed branch. The workflow
+   uploads public artifacts. Record the run, source revision, binary digest,
+   startup time and matrix results. Test the exact AppImage on a desktop.
+   Retest after changes to the candidate.
+4. After an approved merge, verify the integrated revision. Run Android
+   candidate in verify mode on main. Compare the unsigned digest with an
+   independent build of the same revision. Check that signing credentials
+   are configured in this repository without exposing their values.
+5. Only after signing and distribution approval, select the signing mode
+   with that same revision and digest. Check the final certificate and
+   package. Attach the signed APK and checksum to the matching release
+   separately. The temporary Actions download expires after seven days.
+6. Publishing a release starts the Linux build from the tag. Verify the
+   published AppImage against its own checksum and confirm the APK checksum
+   separately. Test both release links as a reader.
+
+## Historical downloads
+
+Keep the existing historical release links working. Publishing an old release
+again can run workflows from its tag. Review the tag and automation before
+any restoration. Preserve the original binaries and checksums.

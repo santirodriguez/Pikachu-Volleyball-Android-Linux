@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   candidate:
-    if: github.repository == 'santirodriguez/Pikachu-Volleyball' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    if: github.repository == 'santirodriguez/Pikachu-Volleyball-Android-Linux' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:

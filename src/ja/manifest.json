@@ -1,7 +1,8 @@
 {
-  "lang": "ja",
-  "name": "Pikachu Volleyball for Linux",
+  "name": "Pikachu Volleyball",
   "short_name": "Pika Volley",
+  "lang": "ja",
+  "description": "Android、Linux、ウェブでピカチュウバレーボールを楽しめます。",
   "icons": [
     {
       "src": "../resources/assets/images/IDI_PIKAICON-1_gap_filled.png",

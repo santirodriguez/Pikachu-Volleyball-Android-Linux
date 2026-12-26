@@ -6,7 +6,7 @@
 
 ## Capture source
 
-All three frames came from the same 3.0.2 Linux x86_64 AppImage.
+These historical captures show the earlier Linux branding. All three frames came from the same 3.0.2 Linux x86_64 AppImage.
 [Build A](https://github.com/santirodriguez/Pikachu-Volleyball/actions/runs/50640472018/artifacts/17372201716)
 used [commit c09e421](https://github.com/santirodriguez/Pikachu-Volleyball/commit/c09e4216926338e6020d877190b2567ee3dc6740).
 
