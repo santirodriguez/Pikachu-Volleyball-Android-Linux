@@ -1,9 +1,21 @@
-# Pikachu Volleyball for Android
+# Pikachu Volleyball · Android
 
-For gameplay and installation, see the [player guide](../../README.md#android-apk).
-This module builds the game with `-PtouchLab`. Without the flag it builds
-Pulse Lab, a separate two-pad input test. Neither variant requests network
-permissions.
+[Player guide](../../README.md#android-apk) · [Touch controls](#touch-controls) · [Device check](#one-device-check) · [Release checklist](../../docs/edition-release.md)
+
+**Android & Linux Edition 1.0.0** runs offline on Android 8.0 or later
+on arm64-v8a and x86_64 devices. Open **Options** on the title screen to
+check the version. The game and the separate input probe request no permissions.
+
+## Choose a build
+
+| Target | Gradle command | What you get |
+| :--- | :--- | :--- |
+| [Game preview](#preview) | `gradle -PtouchLab assembleDebug` | 1.0.0-preview · separate settings and application ID |
+| [Game release](#release-build) | `gradle -PtouchLab assembleRelease` | 1.0.0 · versionCode 1 · unsigned |
+| [Pulse Lab](#pulse-lab-input-probe) | `gradle assembleDebug` | Two-pad input diagnostic |
+
+> **Building the game?** Keep `-PtouchLab` in the command. The output filename
+> still starts with `RuntimeProbe` for all three targets.
 
 ## Prepare the build
 
@@ -47,10 +59,7 @@ signing certificate.
 
 ### Release build
 
-The unsigned game uses `com.santiagorodriguez.pikachuvolleyball`, versionCode 1
-and the product version from the root package.json. The independent series starts
-at 1.0.0 (1.0.0-preview for debug builds with the preview suffix). Always include
-`-PtouchLab` for the game. The default target is the neutral runtime probe.
+The release ID is `com.santiagorodriguez.pikachuvolleyball`. Gradle reads the version from the root `package.json`.
 
 ```sh
 gradle -PtouchLab assembleRelease
@@ -67,11 +76,11 @@ the quality checks pass. This job has no signing step or artifact upload.
 
 Run Android candidate on main as the repository owner in
 `santirodriguez/Pikachu-Volleyball-Android-Linux`. Repository secrets
-must be configured separately in the new repository. Select verify
+must be configured separately in the new repository. Select `verify`
 and supply the full reviewed commit SHA. This mode uploads nothing.
 Review the unsigned SHA-256 in the summary and compare it with an
 independent build. After redistribution and signing approval, rerun
-on the same commit with sign-and-upload-public-apk and that digest.
+on the same commit with `sign-and-upload-public-apk` and that digest.
 The four PIKACHU_RELEASE secrets are scoped to the signing step.
 Only the signed APK and its checksum are uploaded for seven days.
 Treat the artifact as public. No tag or GitHub Release is created.
@@ -84,6 +93,8 @@ Rebuild the asset after cleaning or
 changing JavaScript. The check runs the deterministic practice scenarios
 and compares the bundled touch traces on Node and QuickJS.
 
+## From the title screen to the court
+
 Gradle bundles the shared physics, GameCore and NativeRenderState for
 the touch APK. The renderer uses the same atlas, anchors, sprite flips,
 animation frames, score digits and fade commands as the native desktop
@@ -94,8 +105,7 @@ at the shared default cadence and holds the final frame to avoid idle draws.
 Tap to skip or use Back. Disabled system animations and touch exploration
 bypass the opening and automatic demo. After nine idle seconds on the
 title, two CPU players play a silent demo without touch controls. Tap,
-press a key or use a gamepad button to leave. Limit the demo to 30
-simulation seconds once per title visit. Backgrounding, focus loss or
+press a key or use a gamepad button to leave. The demo runs once per title visit for up to 30 simulated seconds. Backgrounding, focus loss or
 resizing the court also ends the demo. No score is carried over.
 
 Tap the title artwork or Play to start a classic right-side solo match.
@@ -266,8 +276,9 @@ checksums agree. This excludes SDL, rendering, Android and physical input.
 
 Both game builds stage the same 192 px PNG as the native AppImage.
 Android applies its launcher mask to an inset foreground over matching
-green. The plain runtime probe keeps its default icon. This change covers
-the launcher only.
+green. The plain runtime probe keeps its default icon.
+
+---
 
 ## Pulse Lab input probe
 

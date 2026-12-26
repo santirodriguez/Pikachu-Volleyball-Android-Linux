@@ -8,7 +8,10 @@ Do not infer it from the highest tag or retag earlier releases.
 
 1. Identify the source revision. Compare the candidate branch with the intended
    base and record the full commit hash in the review. Confirm the version in
-   the package, lockfile, release notes and each localized history.
+   the package, lockfile, release notes and each localized history. Check
+   **About** in Linux and the browser against the package version. On
+   Android, open **Options** from the title screen and check the installed
+   version name, including the preview suffix on debug builds.
 2. Run the pull request checks. Review the unsigned Android package and its
    application ID, version code, permissions, target architectures and alignment.
    Confirm the production ID differs from the preview ID.

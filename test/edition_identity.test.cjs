@@ -83,3 +83,12 @@ test('independent version and release lineage stay consistent', () => {
     }
   }
 });
+
+test('embedded play stays in this installation and preserves the selected language', () => {
+  assert.ok(read('src/index.html').includes('rel="canonical" href="./en/"'));
+  for (const locale of ['en', 'es-ar', 'ca', 'ja', 'ko', 'zh']) {
+    const page = read('src/' + locale + '/index.html');
+    const notice = page.split('class="original-address"')[1].split('</div>')[0];
+    assert.match(notice, /href="\.\/" target="_blank" rel="noopener"/, locale);
+  }
+});

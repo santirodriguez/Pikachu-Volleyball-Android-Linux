@@ -5,113 +5,93 @@
 <h1 align="center">Pikachu Volleyball - Android &amp; Linux Edition</h1>
 
 <p align="center">
-  <strong>Play offline on Android and Linux, or start a match in your browser.</strong>
+  <strong>One more match?</strong><br>
+  Play solo on Android, share a keyboard on Linux or start a rally in your browser.
 </p>
 
 <p align="center">
-  Fast to launch. Easy to learn. Suspiciously hard to stop playing.
-</p>
-
-<p align="center">
-  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux-AppImage-F7C948?style=for-the-badge&logo=linux&logoColor=111827"></a>
+  <a href="#linux-appimage"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux-AppImage-F7C948?style=for-the-badge&logo=linux&logoColor=111827"></a>
   <a href="#android-apk"><img alt="Android APK" src="https://img.shields.io/badge/Android-APK-24734B?style=for-the-badge&logo=android&logoColor=white"></a>
   <img alt="Source version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-E63946?style=for-the-badge">
   <img alt="Six languages" src="https://img.shields.io/badge/Languages-6-4EA8DE?style=for-the-badge">
 </p>
 
 <p align="center">
-  <a href="#download">Download</a> ·
-  <a href="#whats-inside">What’s inside</a> ·
-  <a href="#controls">Controls</a> ·
-  <a href="#credits">Credits</a>
+  <a href="#download"><strong>Download</strong></a> ·
+  <a href="#controls">How to play</a> ·
+  <a href="#web">Web</a> ·
+  <a href="#story">Our story</a> ·
+  <a href="#credits">Credits</a> ·
+  <a href="#development">Build</a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases">Browse releases</a></strong>
+  <a href="docs/screenshots/native-gameplay.png"><img src="docs/screenshots/native-gameplay.png" width="48%" alt="A rally on the beach"></a>
+  <a href="docs/screenshots/native-menu.png"><img src="docs/screenshots/native-menu.png" width="48%" alt="The pause menu at sunset"></a>
+  <br><sub>Linux gameplay and pause menu from 3.0.2 · <a href="docs/screenshots/README.md">Gallery and capture details</a></sub>
 </p>
-
-<p align="center">
-  <img src="docs/screenshots/native-gameplay.png" alt="A match in the native Linux edition" width="760">
-  <img src="docs/screenshots/native-menu.png" alt="Pause menu with a pixel-art sunset and P / Esc shortcuts" width="760">
-</p>
-
-[How we captured the game, pause menu and restart dialog](docs/screenshots/README.md)
-
-## A small game with a long memory
-
-When I was a kid, simple, joyful games like this one became part of my way into the Pokémon world: colorful, welcoming and endlessly replayable.
-
-This edition is simply my way of looking after a game I remember fondly. The original feel stays at the center, while the interface, controls and native apps receive the care they deserve.
-
-> Some childhood games are always worth one more match.
-
-## What’s inside
-
-| | |
-|---|---|
-| **A native Linux edition** | A compact SDL3 + QuickJS AppImage with a focused desktop experience. |
-| **Android** | Solo play against the computer, Gold and free practice with touch, keyboard or gamepad. |
-| **Linux and Web menus** | Pause, restart, match settings, audio, graphics, language and About in one place. |
-| **Editable controls** | On Linux and the web, remap both players, detect conflicts and restore defaults whenever needed. |
-| **Six languages** | English, Español, Català, 한국어, 日本語 and 中文. |
-| **Offline play** | Once the browser has cached the game, you can reopen any of the six languages offline. Choose when to apply an update. |
-| **Classic gameplay protected** | Physics, AI, scoring and timing remain faithful to the reverse-engineered implementation. |
-
-## Why version 1.0.0?
-
-This is the first release line of **Android & Linux Edition**. It builds on
-the 1997 game by SACHI SOFT / SAWAYAKAN Programmers and Satoshi Takenouchi,
-Kyutae Lee’s JavaScript implementation, and Santiago Rodriguez’s Linux and
-web edition. After 3.0.2, Android support was developed under the
-working version 3.1.0. That candidate became the basis for 1.0.0 here.
-
-The [original credits](CREDITS.md), commits and tags are preserved. Older
-tags with higher version numbers belong to the previous projects.
 
 ## Download
 
-This independent repository continues the [previous edition](https://github.com/santirodriguez/Pikachu-Volleyball).
-For versions through 3.0.2, use the [original Linux downloads and checksums](https://github.com/santirodriguez/Pikachu-Volleyball/releases).
+**[Browse releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)** · [What’s new in 1.0.0](docs/releases/v1.0.0.md)
 
-This source tree targets [1.0.0](docs/releases/v1.0.0.md). Check the assets on
-[GitHub Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)
-for published builds. Use checksums from the same release as your download.
+Choose a file under **Assets** in the release you want. The source archives are for developers.
+If a file is missing, that build hasn’t been published for that release.
 
-### Android APK
+| Platform | What you need | How to play |
+| :--- | :--- | :--- |
+| [Android](#android-apk) | Android 8.0+ on arm64-v8a or x86_64 | Solo, Gold or free practice · Touch, keyboard or gamepad |
+| [Linux](#linux-appimage) | x86_64 AppImage | Solo or two players · One keyboard |
+| [Web](#web) | A modern browser and a keyboard | Solo or two players · Offline after caching |
 
-Look for the signed `.apk` and its matching `.apk.sha256`. If the release
-only lists an AppImage, there is no Android download for that release.
-The game runs offline on Android 8.0 or newer with a 64-bit ARM or x86 system.
-Preview installations keep their own settings and can stay installed.
+**Read the quick guide in your language**
 
 [English](docs/releases/v1.0.0.md#english) · [Español](docs/releases/v1.0.0.md#español) · [Català](docs/releases/v1.0.0.md#català) · [한국어](docs/releases/v1.0.0.md#한국어) · [日本語](docs/releases/v1.0.0.md#日本語) · [中文](docs/releases/v1.0.0.md#中文)
 
+### Android APK
+
+1. Download the signed `.apk` and its matching `.apk.sha256` file.
+2. Verify the checksum, then open the APK on your device and follow the installer.
+3. Tap **Play**. You’re on the right. First to 15 wins by default.
+
+The game works offline. A preview can stay installed alongside the release.
+Each installation keeps its own settings.
+
 ### Linux AppImage
 
-1. Open [GitHub Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases).
-2. Download the latest `.AppImage` for `x86_64` and `SHA256SUMS.txt`.
-3. Verify the checksum, allow the AppImage to run as a program and open it.
+Download the x86_64 AppImage and `SHA256SUMS.txt` from the **same release**.
+In your file manager, allow the file to run as a program and open it.
+To verify and launch the 1.0.0 release from a terminal, run these commands in the download folder.
+
+```sh
+sha256sum -c SHA256SUMS.txt &&
+chmod +x Pikachu-Volleyball-1.0.0-x86_64.AppImage &&
+./Pikachu-Volleyball-1.0.0-x86_64.AppImage
+```
+
+Keep the original filename for the checksum check. Earlier Linux builds through
+3.0.2 and their checksums live in the [previous release archive](https://github.com/santirodriguez/Pikachu-Volleyball/releases).
 
 ## Controls
 
 ### Android
 
-Tap **Play** for a match on the right against the computer. The default
-target is 15 points. Open **Free practice** to train without a score.
+**Try your first spike.** During **Ready**, hold the pad diagonally upward.
+In layout A you’ll jump toward the ball as soon as the rally starts. Tap ⚡ in the air.
+In layout B, steer with the pad and hold **Jump** separately.
 
-- **Move and jump.** Rest your thumb near the center of the pad and slide
-  it in a circle to change direction, or tap an arrow directly. In layout A,
-  slide up to jump or diagonally up to jump while moving.
-- **Get ready for the serve.** Hold a direction during **Ready** to move
-  as soon as the point starts. Release to cancel or slide to change direction.
-  In layout B, hold the separate jump button to jump at the start.
-- **Spike.** Tap ⚡ in the air. A tap during the countdown does not carry over.
-- **Adjust the controls.** Press Back to pause. Open **Touch controls** to
-  change the pad side, size, opacity or sensitivity. Pausing clears held inputs.
+| To… | Try this |
+| :--- | :--- |
+| Change direction | Start near the center and roll your thumb toward an arrow, or tap the arrow directly. |
+| Cancel before the serve | Lift your thumb. Only held directions and jumps carry over. A tap on ⚡ won’t queue a hit. |
+| Tune the pad | Press Back to pause. Open **Touch controls** for side, size, opacity and sensitivity. |
+| Practice | Choose **Free practice** for rallies without a score. |
+| Score double | In **Options**, choose **Gold** and land the ball on the moving gold strip. |
 
 ### Linux and Web
 
-These are the defaults. Player controls can be changed from the in-game **Controls** menu.
+Press **Enter** during the intro to play solo on the right. For two players,
+hold **↓** and press **Enter**. To play solo on the left, wait for the menu and choose the solo match with **Z**.
 
 | Action | Player 1 | Player 2 |
 |---|---|---|
@@ -120,15 +100,15 @@ These are the defaults. Player controls can be changed from the in-game **Contro
 | Move down | `V` | `↓` |
 | Down-right shortcut | `F` | — |
 | Power Hit | `Z` or `Left Shift` | `Enter` or `Right Control` |
-| Pause menu | P or Esc | P or Esc |
+| Pause menu | `P` or `Esc` | `P` or `Esc` |
 | Practice ball reset | `B` | `B` |
 
-Press Enter once during the intro to play on the right against the computer.
-Hold ↓ and press Enter to play together on one keyboard. You can also wait
-for the menu and select a solo match with Z to play on the left.
-Jump and press Power Hit to spike, or
-combine a horizontal direction with Power Hit on the ground to dive.
+**Spike** with Power Hit in the air. **Dive** with Power Hit and a horizontal direction on the ground.
 
+<details>
+<summary><strong>Remapping, shortcuts and pause controls</strong></summary>
+
+Change either player’s keys in **Controls**. The menu flags conflicts and lets you restore defaults.
 The keypad Enter key also works for Player 2 unless you assign it elsewhere
 or replace Enter. You can restore either player's defaults in Controls.
 Press P or Esc to pause and resume. Esc also backs out of a submenu or cancels
@@ -139,14 +119,24 @@ On Linux, changing the language keeps the score and position. English is the
 default on first launch. In About, you can open a link in your browser or copy
 its address.
 
-## Web / PWA
+</details>
 
-The same classic game is also available as a static browser build. Run it with
-`npm run start`, or serve the production `dist/` output after `npm run build:web`.
-Choose `/en/`, `/es-ar/`, `/ca/`, `/ko/`, `/ja/` or `/zh/`. On HTTPS (or localhost),
-supported browsers can install the PWA and cache the game for offline play after
-an initial online load. Browser installation and audio behavior depend on the
-browser; the Linux AppImage remains the primary desktop download.
+## Web
+
+Run the [development server](#development) or serve the contents of `dist/` after a production build.
+Open `/en/`, `/es-ar/`, `/ca/`, `/ko/`, `/ja/` or `/zh/`.
+On HTTPS or localhost, supported browsers can install the game and cache all six languages.
+Let the first online load finish before going offline.
+
+## Story
+
+When I was a kid, Pikachu Volleyball was one of my first ways into the world of Pokémon.
+All these years later, I still finish a match and want to play one more.
+
+**Why 1.0.0 after 3.0.2?** This is the first version of the independent
+**Android & Linux Edition**. It carries forward the previous Linux and web release, 3.0.2,
+and the Android work developed under the name 3.1.0. The older tags stay in the history
+so you can trace the code back to its authors.
 
 ## Credits
 
@@ -158,42 +148,24 @@ The browser foundation comes from [Kyutae Lee’s JavaScript reverse-engineering
 
 The Linux and Android editions, integrated interface, controls and localization are maintained by [Santiago Rodríguez](https://santiagorodriguez.com).
 
-<details>
-<summary><strong>Development and packaging</strong></summary>
+## Development
 
-### Requirements
+[Android build guide](android/probe/README.md) · [Linux toolchain](.github/workflows/release-candidate-readiness.yml) · [Release checklist](docs/edition-release.md) · [Documentation index](docs/README.md)
 
-- Node.js `22.12.0`
-- npm
+Use Node.js 22.12.0 and npm at the repository root. For a quick browser session, run
 
-For Android, follow the [APK build and verification guide](android/probe/README.md).
-For the Linux toolchain, see the [build environment](.github/workflows/release-candidate-readiness.yml).
-
-### Common commands
-
-```bash
+```sh
 npm ci
 npm run start
-npm run quality:check
-npm run build:desktop:linux
 ```
 
-- `npm run start` launches the development web server.
-- `npm run quality:check` runs lint, unit tests, the production web build and a precache inventory check. With Google Chrome installed at `/usr/bin/google-chrome`, it also tests offline launch and updates on a temporary loopback server.
-- The Web build includes `third-party-notices.txt` alongside the generated bundle licenses. Each language’s update history links to the notices, including offline.
-- `npm run build:desktop:linux` builds the SDL3 + QuickJS Linux AppImage with the repository-owned native toolchain.
+| Command | Result |
+| :--- | :--- |
+| `npm run build:web` | Production site in `dist/`, including offline notices and bundle licenses |
+| `npm run quality:check` | Lint, unit tests, web build and precache checks. Chrome adds offline launch and update checks. |
+| `npm run build:desktop:linux` | Native SDL3 + QuickJS AppImage with the Linux build toolchain |
 
-### Extension and release guides
-
-- [Game presentation and graphical extension guide](docs/game-presentation-extension-guide.md)
-- [Control binding extension guide](docs/control-binding-extension-guide.md)
-- [Edition release checklist](docs/edition-release.md)
-- [v3 manual AppImage QA checklist](docs/v3-manual-qa.md)
-- [v3 release-readiness evidence](docs/v3-release-readiness.md)
-
-The project keeps simulation, input, presentation and desktop integration separated so future visual work does not accidentally rewrite the game itself. The supported desktop runtime is SDL3 + QuickJS; the legacy Electron preference importer exists only to migrate existing 2.1 user settings.
-
-</details>
+The Linux app can import preferences from the 2.1 Electron edition. Gameplay runs in the native host.
 
 ---
 

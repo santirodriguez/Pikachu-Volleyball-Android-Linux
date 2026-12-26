@@ -269,7 +269,7 @@ test('Phase 2 resolves the targeted locale shell gaps', () => {
   assert.match(strings, /按下强力击球键可快速再来一局/);
 
   assert.match(spanish, /Jugá a Pikachu Volleyball en Android, Linux o la web/);
-  assert.match(spanish, /Si visitás directamente/);
+  assert.match(spanish, /Abrí el juego en otra pestaña/);
   assert.match(spanish, /¿Querés actualizar ahora\?/);
 
   assert.match(catalan, /Sembla que estàs jugant aquesta versió web/);
@@ -280,7 +280,7 @@ test('Phase 2 resolves the targeted locale shell gaps', () => {
   );
 
   assert.match(chinese, /在 Android、Linux 或网页上玩皮卡丘排球。/);
-  assert.match(chinese, /看起来你正在其他网站上游玩/);
+  assert.match(chinese, /游戏嵌在另一个页面中/);
   assert.match(chinese, /正在加载游戏资源/);
   assert.doesNotMatch(chinese, /按下強力擊球鍵/);
 });
@@ -398,7 +398,13 @@ test('About routes every open and copy button to its own URL in all languages', 
     for (const code of ['ArrowUp', 'ArrowUp', 'Enter', 'ArrowRight', 'ArrowDown']) {
       menu.handleKey(code, true);
     }
-    const items = menu.getFrame().panelItems;
+    const frame = menu.getFrame();
+    assert.equal(
+      frame.panelKicker,
+      'ANDROID & LINUX · v' + JSON.parse(read('package.json')).version,
+      locale
+    );
+    const items = frame.panelItems;
     assert.equal(items.length, 6);
     assert.equal(items[3].focused, true);
     for (const item of items) {

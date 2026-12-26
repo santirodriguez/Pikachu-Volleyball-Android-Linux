@@ -439,7 +439,6 @@ const CONTROL_EDITOR = Object.freeze({
 
 const ABOUT_COPY = Object.freeze({
   en: {
-    kicker: 'ANDROID & LINUX',
     title: 'One more match, years later',
     body: 'I loved this game as a kid. It was one of the first ways I got to know Pokémon. Even now, I finish a match and want to play another.',
     reverseLink: 'JavaScript reverse-engineering reimplementation',
@@ -447,7 +446,6 @@ const ABOUT_COPY = Object.freeze({
     source: 'View source on GitHub',
   },
   'es-ar': {
-    kicker: 'ANDROID & LINUX',
     title: 'Un partido más, tantos años después',
     body: 'De chico me encantaba este juego. Fue una de las primeras cosas que me engancharon de Pokémon. Todavía hoy termino un partido y quiero jugar otro.',
     reverseLink: 'Reimplementación en JavaScript mediante ingeniería inversa',
@@ -455,7 +453,6 @@ const ABOUT_COPY = Object.freeze({
     source: 'Ver código en GitHub',
   },
   ko: {
-    kicker: 'ANDROID & LINUX',
     title: '세월이 흘러도, 한 경기 더',
     body: '어릴 때 이 게임을 정말 좋아했어요. 포켓몬을 좋아하게 된 계기 중 하나였죠. 지금도 한 판 끝나면 또 한 판 하고 싶어요.',
     reverseLink: 'JavaScript 리버스 엔지니어링 재구현',
@@ -463,7 +460,6 @@ const ABOUT_COPY = Object.freeze({
     source: 'GitHub 소스 보기',
   },
   ja: {
-    kicker: 'ANDROID & LINUX',
     title: 'もう一試合だけ',
     body: '子どもの頃、このゲームが大好きでした。ポケモンを好きになったきっかけの一つです。今でも試合が終わると、もう一試合遊びたくなります。',
     reverseLink: 'リバースエンジニアリングによる JavaScript 版',
@@ -471,7 +467,6 @@ const ABOUT_COPY = Object.freeze({
     source: 'GitHub でソースコードを見る',
   },
   zh: {
-    kicker: 'ANDROID & LINUX',
     title: '多年以后，再来一局',
     body: '小时候我特别喜欢玩这个游戏，也是从那时起喜欢上了宝可梦。直到今天，每次打完一局，我都还想再来一局。',
     reverseLink: 'JavaScript 逆向工程重实现',
@@ -479,7 +474,6 @@ const ABOUT_COPY = Object.freeze({
     source: '在 GitHub 查看源码',
   },
   ca: {
-    kicker: 'ANDROID & LINUX',
     title: 'Un partit més, tants anys després',
     body: 'De petit m’encantava aquest joc. Va ser una de les coses que em van fer agafar afició a Pokémon. Encara avui acabo un partit i ja en vull jugar un altre.',
     reverseLink: 'Reimplementació JavaScript mitjançant enginyeria inversa',
@@ -631,6 +625,7 @@ function composeMenuStrings(locale, baseStrings) {
   const copy = ABOUT_COPY[locale] || ABOUT_COPY.en;
   const about = {
     ...copy,
+    kicker: 'ANDROID & LINUX · v1.0.0',
     original: '<strong>Pikachu Volleyball (1997)</strong><br>SACHI SOFT / SAWAYAKAN Programmers · Satoshi Takenouchi',
     reverse: '<a href="https://github.com/gorisanson/pikachu-volleyball" target="_blank" rel="noopener"><strong>' + copy.reverseLink + '</strong></a><br>Kyutae Lee',
   };

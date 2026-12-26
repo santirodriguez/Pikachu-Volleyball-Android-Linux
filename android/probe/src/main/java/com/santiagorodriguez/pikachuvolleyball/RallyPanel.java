@@ -438,7 +438,7 @@ final class RallyPanel extends FrameLayout {
         if (!paused || showHome) return;
         title.setTextLocale(locale);
         hint.setTextLocale(locale);
-        String header="Pikachu Volleyball";
+        String header="Pikachu Volleyball · v" + BuildConfig.VERSION_NAME;
         if(winner!=0) header=word(winner==2?Key.WIN:Key.LOSS);
         else if(started) header=word(Key.PAUSED);
         title.setText(header+(started && mode!=2?"   "+score:""));
