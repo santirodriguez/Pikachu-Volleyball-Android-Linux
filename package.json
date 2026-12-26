@@ -1,6 +1,6 @@
 {
   "name": "pikachu-volleyball",
-  "version": "3.1.0",
+  "version": "1.0.0",
   "description": "Pikachu Volleyball - Android & Linux Edition with offline native play and a browser version",
   "private": true,
   "scripts": {

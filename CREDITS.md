@@ -19,5 +19,9 @@ menus and localization. The [previous repository](https://github.com/santirodrig
 preserves the development discussions and earlier downloads. The current
 repository carries forward the Git history, including the original authors.
 
+The independent edition starts at 1.0.0. It continues the
+[3.0.2 release](https://github.com/santirodriguez/Pikachu-Volleyball/releases/tag/v3.0.2)
+and the [3.1.0 candidate](https://github.com/santirodriguez/Pikachu-Volleyball/pull/102).
+
 This is an unofficial fan project. The Pokémon rights holders have not
 endorsed it. See [license scope](LICENSE.md) and [dependency notices](THIRD_PARTY_NOTICES.md).

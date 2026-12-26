@@ -48,7 +48,8 @@ signing certificate.
 ### Release build
 
 The unsigned game uses `com.santiagorodriguez.pikachuvolleyball`, versionCode 1
-and the product version from the root package.json. Always include
+and the product version from the root package.json. The independent series starts
+at 1.0.0 (1.0.0-preview for debug builds with the preview suffix). Always include
 `-PtouchLab` for the game. The default target is the neutral runtime probe.
 
 ```sh

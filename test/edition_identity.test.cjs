@@ -56,3 +56,30 @@ test('the component license stays separate from the package declaration', () => 
     /Copyright \(c\) 2026 Santiago Rodriguez/
   );
 });
+
+test('independent version and release lineage stay consistent', () => {
+  const { version } = JSON.parse(read('package.json'));
+  const lock = JSON.parse(read('package-lock.json'));
+  assert.equal(lock.version, version);
+  assert.equal(lock.packages[''].version, version);
+  const gradle = read('android/probe/build.gradle');
+  assert.ok(gradle.includes("parse(file('../../package.json')).version"));
+  assert.ok(gradle.includes('touchLab ? gameVersion'));
+  if (version === '1.0.0') assert.match(gradle, /versionCode\s+1\b/);
+  const notes = read('docs/releases/v1.0.0.md');
+  for (const [locale, title] of Object.entries({
+    en: 'English',
+    'es-ar': 'Español',
+    ca: 'Català',
+    ko: '한국어',
+    ja: '日本語',
+    zh: '中文',
+  })) {
+    const section = notes.split('## ' + title + '\n')[1].split('\n## ')[0];
+    const history = read('src/' + locale + '/update-history/index.html');
+    for (const v of ['1.0.0', '3.0.2', '3.1.0']) {
+      assert.ok(section.includes(v), title + ' ' + v);
+      assert.ok(history.includes(v), locale + ' ' + v);
+    }
+  }
+});

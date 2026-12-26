@@ -2,6 +2,10 @@
 <!-- Copyright (c) 2026 Santiago Rodriguez -->
 # Verifying an edition release
 
+The independent series starts at 1.0.0. The branch name release/3.1.0
+records the candidate’s origin. Use the package version for builds.
+Do not infer it from the highest tag or retag earlier releases.
+
 1. Identify the source revision. Compare the candidate branch with the intended
    base and record the full commit hash in the review. Confirm the version in
    the package, lockfile, release notes and each localized history.

@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux-AppImage-F7C948?style=for-the-badge&logo=linux&logoColor=111827"></a>
   <a href="#android-apk"><img alt="Android APK" src="https://img.shields.io/badge/Android-APK-24734B?style=for-the-badge&logo=android&logoColor=white"></a>
-  <img alt="Source version 3.1.0" src="https://img.shields.io/badge/Version-3.1.0-E63946?style=for-the-badge">
+  <img alt="Source version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-E63946?style=for-the-badge">
   <img alt="Six languages" src="https://img.shields.io/badge/Languages-6-4EA8DE?style=for-the-badge">
 </p>
 
@@ -57,12 +57,23 @@ This edition is simply my way of looking after a game I remember fondly. The ori
 | **Offline play** | Once the browser has cached the game, you can reopen any of the six languages offline. Choose when to apply an update. |
 | **Classic gameplay protected** | Physics, AI, scoring and timing remain faithful to the reverse-engineered implementation. |
 
+## Why version 1.0.0?
+
+This is the first release line of **Android & Linux Edition**. It builds on
+the 1997 game by SACHI SOFT / SAWAYAKAN Programmers and Satoshi Takenouchi,
+Kyutae Lee’s JavaScript implementation, and Santiago Rodriguez’s Linux and
+web edition. After 3.0.2, Android support was developed under the
+working version 3.1.0. That candidate became the basis for 1.0.0 here.
+
+The [original credits](CREDITS.md), commits and tags are preserved. Older
+tags with higher version numbers belong to the previous projects.
+
 ## Download
 
 This independent repository continues the [previous edition](https://github.com/santirodriguez/Pikachu-Volleyball).
 For versions through 3.0.2, use the [original Linux downloads and checksums](https://github.com/santirodriguez/Pikachu-Volleyball/releases).
 
-This source tree targets [3.1.0](docs/releases/v3.1.0.md). Check the assets on
+This source tree targets [1.0.0](docs/releases/v1.0.0.md). Check the assets on
 [GitHub Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)
 for published builds. Use checksums from the same release as your download.
 
@@ -73,7 +84,7 @@ only lists an AppImage, there is no Android download for that release.
 The game runs offline on Android 8.0 or newer with a 64-bit ARM or x86 system.
 Preview installations keep their own settings and can stay installed.
 
-[English](docs/releases/v3.1.0.md#english) · [Español](docs/releases/v3.1.0.md#español) · [Català](docs/releases/v3.1.0.md#català) · [한국어](docs/releases/v3.1.0.md#한국어) · [日本語](docs/releases/v3.1.0.md#日本語) · [中文](docs/releases/v3.1.0.md#中文)
+[English](docs/releases/v1.0.0.md#english) · [Español](docs/releases/v1.0.0.md#español) · [Català](docs/releases/v1.0.0.md#català) · [한국어](docs/releases/v1.0.0.md#한국어) · [日本語](docs/releases/v1.0.0.md#日本語) · [中文](docs/releases/v1.0.0.md#中文)
 
 ### Linux AppImage
 

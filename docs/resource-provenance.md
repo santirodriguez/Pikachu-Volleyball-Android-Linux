@@ -36,7 +36,7 @@ in a full checkout. The relocation in `6658119` moved many pre-existing
 files from `src/assets/` to `src/resources/assets/`. A shallow checkout
 or a path-only search can hide earlier imports.
 
-## Android 3.1.0
+## Android 1.0.0
 
 The Android build reuses the sprite sheet, launcher art, sunset, music and
 seven sound clips listed above. The title sequence is generated from the
