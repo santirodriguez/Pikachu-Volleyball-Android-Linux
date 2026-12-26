@@ -16,11 +16,13 @@ function read(relativePath) {
 
 function loadMenuStrings() {
   const source = read('src/resources/js/integrated_menu_strings.js')
+    .replace(/^import packageInfo .*$/m, '')
     .replace(/\bexport\s+const\s+/g, 'const ')
     .replace(/\bexport\s+function\s+/g, 'function ');
   return new Function(
+    'packageInfo',
     `${source}; return { PRODUCT_NAME, getIntegratedMenuStrings };`
-  )();
+  )(JSON.parse(read('package.json')));
 }
 
 function loadNativeMenuState() {

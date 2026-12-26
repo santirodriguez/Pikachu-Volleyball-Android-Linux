@@ -57,8 +57,9 @@ Changing language on Linux keeps your score and position.
 
 <a href="https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/"><img src="buttons/web.svg" width="220" alt="Open this edition on GitHub Pages"></a>
 
-The browser link needs the first [Pages deployment](web.md). Until then, [run this edition locally](README.md#web).
-Once loaded, use the pause menu to switch languages. Let the first download finish before going offline.
+The browser link becomes available after the first [Pages deployment](web.md). You can also [run this edition locally](README.md#web).
+Press **Esc** to change languages. Open **About → What’s new** to see the update history in a new tab without leaving your match.
+Let the first load finish before going offline.
 
 ## Keyboard
 

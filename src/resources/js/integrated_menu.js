@@ -1113,6 +1113,9 @@ function getPanelMarkup(id, strings, settings) {
       <div class="pv-menu-about-links">
         <a class="pv-menu-about-link" href="https://santiagorodriguez.com" target="_blank" rel="noopener">${strings.about.website}</a>
         <a class="pv-menu-about-link" href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux" target="_blank" rel="noopener">${strings.about.source}</a>
+        <a class="pv-menu-about-link pv-menu-history" href="./update-history/" target="_blank" rel="noopener">${
+          strings.about.history
+        }</a>
       </div>`;
   }
   if (id === 'quit') {

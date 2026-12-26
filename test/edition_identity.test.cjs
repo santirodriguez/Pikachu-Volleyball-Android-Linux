@@ -79,8 +79,12 @@ test('independent version and release lineage stay consistent', () => {
     const history = read('src/' + locale + '/update-history/index.html');
     for (const v of ['1.0.0', '3.0.2', '3.1.0']) {
       assert.ok(section.includes(v), title + ' ' + v);
-      assert.ok(history.includes(v), locale + ' ' + v);
     }
+    const entry = history.split('1.0.0')[1].split('</p>')[0];
+    assert.match(entry, /Android/);
+    assert.match(entry, /Ready/);
+    assert.match(entry, /15/);
+    assert.doesNotMatch(entry, /3\.1\.0|3\.0\.2/);
   }
 });
 
@@ -136,4 +140,25 @@ test('the browser guide points to this repository and the workflow deploys only 
   assert.ok(workflow.includes('test "$GITHUB_SHA" = "$REVIEWED"'));
   assert.match(workflow, /path: dist\s/);
   assert.doesNotMatch(workflow, /^ {2}(push|release|pull_request):/m);
+});
+
+test('Android stages the same flag strip and uses the same language order as the game', () => {
+  const { LANGUAGES } = require('../src/resources/js/menu_logic.cjs');
+  const panel = read(
+    'android/probe/src/main/java/com/santiagorodriguez/pikachuvolleyball/RallyPanel.java'
+  );
+  const tags = panel.match(/TAGS = \{([^}]+)\}/)[1];
+  const names = panel.match(/NAMES = \{([^}]+)\}/)[1];
+  assert.deepEqual(
+    JSON.parse('[' + tags + ']').map((tag) => tag.toLowerCase()),
+    LANGUAGES.map((item) => item.locale)
+  );
+  assert.deepEqual(
+    JSON.parse('[' + names + ']'),
+    LANGUAGES.map((item) => item.label)
+  );
+  const gradle = read('android/probe/build.gradle');
+  assert.ok(gradle.includes('src/resources/assets/images/language-flags.png'));
+  assert.ok(gradle.includes("'language_flags.png'"));
+  assert.ok(panel.includes('languageFlags[language]'));
 });

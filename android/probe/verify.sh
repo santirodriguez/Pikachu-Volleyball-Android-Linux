@@ -19,6 +19,11 @@ case "$mode" in
             echo "Release APK is debuggable" >&2
             exit 1
         fi
+        resources=$("$tools/aapt" dump resources "$apk")
+        grep -Eq ':drawable/language_flags([:[:space:]]|$)' <<< "$resources" || {
+            echo "Missing language flags in game resources" >&2
+            exit 1
+        }
         grep -Fq "application-label:'Pikachu Volleyball'" <<< "$badging"
         ;;
     *) echo "Expected probe, touch or release" >&2; exit 2 ;;
