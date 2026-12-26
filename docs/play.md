@@ -1,0 +1,108 @@
+# Pick your court
+
+[Home](../README.md) · [Android](#android) · [Linux](#linux) · [Web](#web) · [All keys](#keyboard)
+
+## Android
+
+[![Add to Obtainium](buttons/android.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux)
+
+**Android 8.0+** · 64-bit ARM or x86 · Solo · Offline
+
+**With [Obtainium](https://github.com/ImranR98/Obtainium)**, tap the green button on your phone.
+If the link doesn’t open, choose **Add app** in Obtainium and paste this repository URL.
+
+```text
+https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux
+```
+
+**By hand**, open [Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases) and look under **Assets** for the signed `.apk` and its `.apk.sha256` file.
+[Verify the download](#checksums), open the APK and follow the installer.
+
+Both options need a published APK. If you only see an AppImage, the Android build isn’t available in that release.
+You can keep the preview installed. It has separate settings.
+
+### Touch
+
+1. **Play** starts a match on the right. First to 15 wins by default.
+2. **Ready** gives you time to aim. Slide to change direction or lift your thumb to cancel.
+3. **Layout A** uses the top of the pad to jump. **Layout B** gives you a separate Jump button. Hold either through the serve.
+4. **Wait for the ball.** Tapping ⚡ during the countdown won’t save a hit for later.
+
+| Want to… | Open |
+| :--- | :--- |
+| Switch sides or tune the pad | **Back → Touch controls** for pad position, size, opacity and sensitivity |
+| Warm up without keeping score | **Free practice** |
+| Play for double points | **Options → Gold**. Land the ball on the moving gold strip. |
+
+[Gamepad and keyboard on Android](../android/probe/README.md#external-controls) · [Android build guide](../android/probe/README.md)
+
+## Linux
+
+[![Find Linux builds](buttons/linux.svg)](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)
+
+**x86_64** · Solo or two players · Offline
+
+1. Under **Assets**, download the AppImage and `SHA256SUMS.txt` from the same release.
+2. [Check the download](#checksums), then open the file’s properties and allow it to run as a program.
+3. Open the AppImage. Press **Enter** during the intro to play on the right.
+
+Prefer the left side? Wait for the menu and choose the solo match with **Z**.
+Changing language on Linux keeps your score and position.
+
+## Web
+
+**Looking for a quick match?** [Play Kyutae Lee’s original browser implementation](https://gorisanson.github.io/pikachu-volleyball/en/).
+That edition has its own menus and controls.
+
+**For this edition**, [start the web build](README.md#web) and open your preferred language.
+On HTTPS or localhost, let the first load finish before going offline. Supported browsers can also install the game.
+The desktop controls below apply to this edition.
+
+## Keyboard
+
+**Two players** · Hold **↓** and press **Enter** during the intro. Share the keyboard, not the blame.
+
+| Action | Player 1 | Player 2 |
+|---|---|---|
+| Move left / right | `D` / `G` | `←` / `→` |
+| Jump | `R` | `↑` |
+| Move down | `V` | `↓` |
+| Down-right shortcut | `F` | — |
+| Power Hit | `Z` or `Left Shift` | `Enter` or `Right Control` |
+| Pause menu | `P` or `Esc` | `P` or `Esc` |
+| Practice ball reset | `B` | `B` |
+
+Jump and hit to spike. Move sideways and hit on the ground to dive.
+Open **Controls** to reassign keys or restore either player’s defaults.
+
+<details>
+<summary><strong>Keypad, menus and pause</strong></summary>
+
+- Keypad Enter also works for Player 2 unless you reassign it or replace Enter.
+- **Esc** backs out of a submenu or cancels a dialog. **Shift + Tab** moves backward. **Enter** confirms.
+- Music pauses with the match and continues when you resume.
+
+</details>
+
+## Checksums
+
+<details>
+<summary><strong>Verify a release on Linux</strong></summary>
+
+In the download folder, keep the filenames unchanged. For the AppImage, run
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+For the Android release, download both files to the same folder and replace the example version if necessary.
+
+```sh
+sha256sum -c Pikachu-Volleyball-1.0.0.apk.sha256
+```
+
+Look for `OK` next to the file you downloaded. If verification fails, stop and check the release and filename.
+
+</details>
+
+[Back to the game](../README.md) · [Earlier Linux releases](https://github.com/santirodriguez/Pikachu-Volleyball/releases)

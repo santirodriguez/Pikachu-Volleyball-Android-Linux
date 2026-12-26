@@ -1,12 +1,14 @@
 # Pikachu Volleyball · Android
 
-[Player guide](../../README.md#android-apk) · [Touch controls](#touch-controls) · [Device check](#one-device-check) · [Release checklist](../../docs/edition-release.md)
+[![Add to Obtainium](../../docs/buttons/android.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux)
+
+[Install the APK](../../docs/play.md#android) · [Touch controls](#touch-controls) · [Device check](#one-device-check) · [Release checklist](../../docs/edition-release.md)
 
 **Android & Linux Edition 1.0.0** runs offline on Android 8.0 or later
 on arm64-v8a and x86_64 devices. Open **Options** on the title screen to
 check the version. The game and the separate input probe request no permissions.
 
-## Choose a build
+## 🛠️ Choose a build
 
 | Target | Gradle command | What you get |
 | :--- | :--- | :--- |
@@ -16,6 +18,8 @@ check the version. The game and the separate input probe request no permissions.
 
 > **Building the game?** Keep `-PtouchLab` in the command. The output filename
 > still starts with `RuntimeProbe` for all three targets.
+
+[Game builds](#game-builds) · [GitHub Actions](#github-actions) · [Playing](#play-and-settings) · [Controllers](#external-controls)
 
 ## Prepare the build
 
@@ -93,7 +97,10 @@ Rebuild the asset after cleaning or
 changing JavaScript. The check runs the deterministic practice scenarios
 and compares the bundled touch traces on Node and QuickJS.
 
-## From the title screen to the court
+## 🎮 From the title screen to the court
+
+<details>
+<summary><strong>How Android draws the court and handles the opening demo</strong></summary>
 
 Gradle bundles the shared physics, GameCore and NativeRenderState for
 the touch APK. The renderer uses the same atlas, anchors, sprite flips,
@@ -114,6 +121,8 @@ with Gold, practice, audio, language, controls and diagnostics. Back from
 this panel returns to the title. The native pause and rematch sheets keep
 the sunset and switch to two columns on wide screens.
 Music and sound effects come from the same eight audio files as Linux. The older robot model remains a host-side test fixture.
+
+</details>
 
 ## Play and settings
 
@@ -257,6 +266,9 @@ controller connect/disconnect, accessibility and audio output checks.
 
 ## Simulation benchmark
 
+<details>
+<summary><strong>Run the benchmark and interpret the results</strong></summary>
+
 After running the touch checks, append the benchmark to the same bundle
 used by the APK. Use the same QuickJS executable and benchmark script
 for both revisions. The standalone benchmark fixes the random sequence
@@ -272,6 +284,8 @@ The second is elapsed milliseconds for 25,000 touch-only steps after
 3,000 warmup steps. Alternate run order and compare medians only when
 checksums agree. This excludes SDL, rendering, Android and physical input.
 
+</details>
+
 ## Launcher artwork
 
 Both game builds stage the same 192 px PNG as the native AppImage.
@@ -281,6 +295,9 @@ green. The plain runtime probe keeps its default icon.
 ---
 
 ## Pulse Lab input probe
+
+<details>
+<summary><strong>Build Pulse Lab and check a device</strong></summary>
 
 This separate test app counts rising edges using QuickJS. SDL3 owns the
 surface and event loop. After the preparation steps above, omit the game flag.
@@ -323,3 +340,5 @@ to compare contact sequences including overlapping and simultaneous edges.
 This is an event-driven surface. The count is kept only in memory. It
 does not benchmark continuous rendering, music streaming or gameplay
 latency. Debug logs contain the count, input mask and pause state.
+
+</details>

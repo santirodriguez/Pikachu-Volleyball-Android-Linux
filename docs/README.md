@@ -1,12 +1,12 @@
 # Pikachu Volleyball - Android & Linux Edition
 
-[Player guide](../README.md) · [1.0.0 in six languages](releases/v1.0.0.md) · [Screenshot gallery](screenshots/README.md)
+[🎮 Player guide](play.md) · [1.0.0 in six languages](releases/v1.0.0.md) · [Screenshot gallery](screenshots/README.md)
 
-## Start here
+## 🛠️ Build and test
 
 | I want to… | Read |
 | :--- | :--- |
-| Install the game or learn the controls | [Downloads](../README.md#download) · [First match](../README.md#controls) |
+| Install the game or learn the controls | [Downloads](play.md) · [First match](../README.md#controls) |
 | Build a preview or verify an APK | [Android guide](../android/probe/README.md) |
 | Check a Linux candidate | [Automated checks](v3-release-readiness.md) · [Desktop walkthrough](v3-manual-qa.md) |
 | Prepare a release | [Edition checklist](edition-release.md) |
@@ -14,11 +14,33 @@
 | Change the menus or controls | [Presentation](game-presentation-extension-guide.md) · [Key bindings](control-binding-extension-guide.md) |
 | Trace assets and permissions | [Credits](../CREDITS.md) · [License scope](../LICENSE.md) · [Resource history](resource-provenance.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md) |
 
-## Version history
+## Web
 
-**1.0.0** starts the independent edition. The previous project released 3.0.2
-and developed Android support under the working name 3.1.0. Some guides
-retain their original filenames so existing links keep working.
+Use Node.js 22.12.0 and npm at the repository root. For a quick browser session, run
+
+```sh
+npm ci
+npm run start
+```
+
+Open `/en/`, `/es-ar/`, `/ca/`, `/ko/`, `/ja/` or `/zh/` on the server printed in the terminal.
+For a production site, serve the contents of `dist/` over HTTPS.
+
+## Commands
+
+| Command | Result |
+| :--- | :--- |
+| `npm run build:web` | Production site in `dist/`, including offline notices and bundle licenses |
+| `npm run quality:check` | Lint, unit tests, web build and precache checks. Chrome adds offline launch and update checks. |
+| `npm run build:desktop:linux` | Native SDL3 + QuickJS AppImage with the Linux build toolchain |
+
+The Linux app can import preferences from the 2.1 Electron edition. Gameplay runs in the native host.
+
+[Linux toolchain](../.github/workflows/release-candidate-readiness.yml) · [Android setup](../android/probe/README.md#prepare-the-build)
+
+## Archive
+
+[Project history](../CREDITS.md) · [Earlier Linux builds](https://github.com/santirodriguez/Pikachu-Volleyball/releases)
 
 <details>
 <summary><strong>Earlier releases and engineering records</strong></summary>
