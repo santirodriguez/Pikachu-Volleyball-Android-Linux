@@ -2,7 +2,10 @@ package com.santiagorodriguez.pikachuvolleyball;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -18,6 +21,23 @@ import java.util.Locale;
 final class RallyPanel extends FrameLayout {
     private static final String[] TAGS = {"en", "es-AR", "ca", "ko", "ja", "zh"};
     private static final String[] NAMES = {"English", "Español", "Català", "한국어", "日本語", "中文"};
+    private final BitmapDrawable[] languageFlags = new BitmapDrawable[TAGS.length];
+
+    // Same left-to-right tile order as the desktop and browser menus.
+    private void loadLanguageFlags(Context c) {
+        int id = getResources().getIdentifier("language_flags", "drawable", c.getPackageName());
+        if (id == 0) return; // Pulse Lab has no game artwork.
+        Bitmap strip = BitmapFactory.decodeResource(getResources(), id);
+        if (strip == null || strip.getWidth() % TAGS.length != 0) return;
+        int width = strip.getWidth() / TAGS.length;
+        for (int i = 0; i < TAGS.length; i++) {
+            Bitmap tile = Bitmap.createBitmap(strip, i * width, 0, width, strip.getHeight());
+            BitmapDrawable flag = new BitmapDrawable(getResources(), tile);
+            flag.setBounds(0, 0, dp(24), dp(16));
+            languageFlags[i] = flag;
+        }
+    }
+
     private enum Key {
         PLAY, RESUME, AGAIN, END, MATCH, GOLD, PRACTICE, PAD, JUMP, ON, OFF,
         PAUSED, WIN, LOSS, PAUSE, LANGUAGE, GUIDE, SCORE
@@ -242,6 +262,7 @@ final class RallyPanel extends FrameLayout {
         super(c);
         prefs = c.getPreferences(Context.MODE_PRIVATE);
         gameOptions=new GameOptions(prefs);
+        loadLanguageFlags(c);
         String tag = prefs.getString("language", Locale.getDefault().getLanguage());
         for (int i = 0; i < TAGS.length; i++) {
             if (TAGS[i].equals(tag) || TAGS[i].startsWith(tag + "-")) language = i;
@@ -477,6 +498,12 @@ final class RallyPanel extends FrameLayout {
             b.setVisibility(i<labels.length?VISIBLE:GONE);
             if (i>=labels.length) continue;
             b.setTextLocale(locale);
+            if (i == 4) {
+                // The settings panels reuse this row for unrelated actions.
+                BitmapDrawable flag = custom || checking || settings ? null : languageFlags[language];
+                b.setCompoundDrawablePadding(flag == null ? 0 : dp(4));
+                b.setCompoundDrawablesRelative(flag, null, null, null);
+            }
             b.setText(labels[i]);
             b.setSelected(i==selected);
             paint(b,i==selected?0xfff7dc52:0xff143b57,i==selected);

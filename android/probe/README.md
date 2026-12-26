@@ -1,6 +1,6 @@
 # Pikachu Volleyball · Android
 
-[![Add to Obtainium](../../docs/buttons/android.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux)
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/assets/graphics/badge_obtainium.png" width="220" alt="Get it on Obtainium"></a>
 
 [Install the APK](../../docs/play.md#android) · [Touch controls](#touch-controls) · [Device check](#one-device-check) · [Release checklist](../../docs/edition-release.md)
 
@@ -227,8 +227,18 @@ keeps jump on its separate button.
 
 ## Language and accessibility
 
-The language row cycles English, Argentine Spanish, Catalan, Korean,
-Japanese and Chinese. The first launch follows the device language when
+Use the language row to cycle through the six options.
+
+<p align="center">
+  <a href="../../docs/releases/v1.0.0.md#english"><img src="../../docs/flags/en.svg" width="21" alt="">&nbsp;<strong>English</strong></a>
+  <a href="../../docs/releases/v1.0.0.md#español"><img src="../../docs/flags/es-ar.svg" width="21" alt="">&nbsp;<strong>Español</strong></a>
+  <a href="../../docs/releases/v1.0.0.md#català"><img src="../../docs/flags/ca.svg" width="21" alt="">&nbsp;<strong>Català</strong></a><br>
+  <a href="../../docs/releases/v1.0.0.md#한국어"><img src="../../docs/flags/ko.svg" width="21" alt="">&nbsp;<strong>한국어</strong></a>
+  <a href="../../docs/releases/v1.0.0.md#日本語"><img src="../../docs/flags/ja.svg" width="21" alt="">&nbsp;<strong>日本語</strong></a>
+  <a href="../../docs/releases/v1.0.0.md#中文"><img src="../../docs/flags/zh.svg" width="21" alt="">&nbsp;<strong>中文</strong></a>
+</p>
+
+The first launch follows the device language when
 supported, otherwise English. The Android menu uses native buttons,
 system fonts, scrollable content, scalable text and a live heading.
 The pause button exposes the score to accessibility services. Gameplay

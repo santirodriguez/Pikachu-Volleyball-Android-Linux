@@ -9,7 +9,7 @@ variant or a screenshot alone does not document redistribution rights.
 
 ## Project material
 
-The [credits](../README.md#credits) identify the original game and
+The [credits](../CREDITS.md) identify the original game and
 Kyutae Lee's JavaScript reimplementation. The package declares
 `UNLICENSED` and `private: true`. The latter controls npm publication.
 No project-wide license grant was located in this tree. Verify the scope

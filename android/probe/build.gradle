@@ -54,6 +54,10 @@ android {
 if (touchLab) {
     def launcher = tasks.register('stageRallyIcon', Sync) {
         into layout.buildDirectory.dir('generated/rallyRes')
+        from('../../src/resources/assets/images/language-flags.png') {
+            into 'drawable-nodpi'
+            rename { 'language_flags.png' }
+        }
         from('../../src/resources/assets/images/menu-sunset.png') {
             into 'drawable-nodpi'
             rename { 'court_sunset.png' }

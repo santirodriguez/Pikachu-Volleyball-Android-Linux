@@ -632,3 +632,45 @@ input.toggle-switch:checked + label::before {
   color: #fff8d7;
   text-shadow: 2px 2px 0 #091824;
 }
+
+/* Use the same six tiles as the in-game language menu. */
+p.languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+p.languages > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  text-decoration: none;
+}
+p.languages [aria-current] {
+  color: #142e48;
+  background: #ffdc65;
+  font-weight: bold;
+}
+p.languages i {
+  width: 24px;
+  height: 16px;
+  background: url('assets/images/language-flags.png') 0 0 / 600% 100% no-repeat;
+  box-shadow: 0 0 0 1px #70707060;
+  border-radius: 2px;
+}
+@media (max-width: 540px) {
+  p.languages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 320px;
+    margin-inline: auto;
+  }
+  p.languages > * {
+    justify-content: center;
+    padding: 0 3px;
+  }
+}

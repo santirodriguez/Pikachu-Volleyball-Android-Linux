@@ -36,3 +36,10 @@ Do not infer it from the highest tag or retag earlier releases.
 Keep the existing historical release links working. Publishing an old release
 again can run workflows from its tag. Review the tag and automation before
 any restoration. Preserve the original binaries and checksums.
+
+## Tags and credits
+
+- For 1.0.0 use `v1.0.0` on the reviewed integrated commit. Before creating any tag, check the exact remote name with `git ls-remote --tags origin refs/tags/v1.0.0`, substituting the intended version. Stop if the lookup fails or the name exists.
+- Preserve the inherited tags `v1.1`, `v2.0.0`, `v2.1.0`, `v3.0.0`, `v3.0.1` and `v3.0.2`. Skip occupied versions. Do not reuse or move their tags.
+- Use the current edition's published releases for updates. For a stable release, explicitly select **Set as latest release** and check the APK and AppImage from that release. Test Obtainium against published APKs.
+- Write credits as names and source links. Review generated release notes for unwanted mentions or requests before publication.

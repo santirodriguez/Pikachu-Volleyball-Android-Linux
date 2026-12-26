@@ -16,6 +16,8 @@
 
 ## Web
 
+[Run the game on GitHub Pages](web.md) · [Offline play](play.md#web)
+
 Use Node.js 22.12.0 and npm at the repository root. For a quick browser session, run
 
 ```sh
@@ -23,7 +25,10 @@ npm ci
 npm run start
 ```
 
-Open `/en/`, `/es-ar/`, `/ca/`, `/ko/`, `/ja/` or `/zh/` on the server printed in the terminal.
+Open one of these paths on the local server.
+
+<img src="flags/en.svg" width="18" alt=""> `/en/` · <img src="flags/es-ar.svg" width="18" alt=""> `/es-ar/` · <img src="flags/ca.svg" width="18" alt=""> `/ca/` · <img src="flags/ko.svg" width="18" alt=""> `/ko/` · <img src="flags/ja.svg" width="18" alt=""> `/ja/` · <img src="flags/zh.svg" width="18" alt=""> `/zh/`
+
 For a production site, serve the contents of `dist/` over HTTPS.
 
 ## Commands

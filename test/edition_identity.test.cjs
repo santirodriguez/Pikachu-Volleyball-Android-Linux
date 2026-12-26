@@ -75,7 +75,7 @@ test('independent version and release lineage stay consistent', () => {
     ja: '日本語',
     zh: '中文',
   })) {
-    const section = notes.split('## ' + title + '\n')[1].split('\n## ')[0];
+    const section = notes.split('## ' + title + '<img ')[1].split('\n## ')[0];
     const history = read('src/' + locale + '/update-history/index.html');
     for (const v of ['1.0.0', '3.0.2', '3.1.0']) {
       assert.ok(section.includes(v), title + ' ' + v);
@@ -91,4 +91,49 @@ test('embedded play stays in this installation and preserves the selected langua
     const notice = page.split('class="original-address"')[1].split('</div>')[0];
     assert.match(notice, /href="\.\/" target="_blank" rel="noopener"/, locale);
   }
+});
+
+test('history language links match the in-game flags and current language', () => {
+  const { LANGUAGES } = require('../src/resources/js/menu_logic.cjs');
+  for (const { locale } of LANGUAGES) {
+    const page = read('src/' + locale + '/update-history/index.html');
+    const selector = page.split('<p class="languages">')[1].split('</p>')[0];
+    assert.equal(selector.match(/aria-current="page"/g)?.length, 1);
+    LANGUAGES.forEach(({ locale: code, label }, index) => {
+      const item = selector.split('lang="' + code + '"')[1].split('\n')[0];
+      assert.ok(item.includes('background-position: ' + index * 20 + '% 0'));
+      assert.ok(item.includes('</i>' + label + '<'));
+      assert.ok(
+        item.includes(
+          code === locale
+            ? 'aria-current="page"'
+            : '../../' + code + '/update-history/'
+        )
+      );
+    });
+  }
+});
+
+test('independent builds never reuse the imported version tags', () => {
+  const { version } = JSON.parse(read('package.json'));
+  const inherited = ['v1.1', 'v2.0.0', 'v2.1.0', 'v3.0.0', 'v3.0.1', 'v3.0.2'];
+  assert.ok(!inherited.includes('v' + version));
+  for (const tag of inherited)
+    assert.ok(read('docs/edition-release.md').includes('`' + tag + '`'));
+});
+
+test('the browser guide points to this repository and the workflow deploys only reviewed builds', () => {
+  const guide = read('docs/play.md');
+  assert.ok(
+    guide.includes(
+      'https://santirodriguez.github.io/' + repo.split('/')[1] + '/'
+    )
+  );
+  assert.doesNotMatch(guide, /gorisanson\.github\.io/);
+  const workflow = read('.github/workflows/web-game.yml');
+  assert.ok(workflow.includes("github.repository == '" + repo + "'"));
+  assert.ok(workflow.includes("github.ref == 'refs/heads/main'"));
+  assert.ok(workflow.includes('test "$GITHUB_SHA" = "$REVIEWED"'));
+  assert.match(workflow, /path: dist\s/);
+  assert.doesNotMatch(workflow, /^ {2}(push|release|pull_request):/m);
 });

@@ -125,7 +125,13 @@ test('Android release guide and history navigation cover every language', () => 
     assert.ok(history.toLowerCase().includes('lang="' + locale + '"'), locale);
     assert.match(history, /name="description"\s+content="[^"]*Android/);
     assert.match(history, /<input[^>]+aria-label="[^"]+"/);
-    assert.ok(guide.includes('\n## ' + names[locale] + '\n'), locale);
+    const heading =
+      '## ' +
+      names[locale] +
+      '<img src="../flags/' +
+      locale +
+      '.svg" width="28" alt="">';
+    assert.ok(guide.includes('\n' + heading + '\n'), locale);
     for (const other of SUPPORTED_LOCALES) {
       if (other !== locale) {
         assert.ok(

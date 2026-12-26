@@ -4,11 +4,11 @@
 
 ## Android
 
-[![Add to Obtainium](buttons/android.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux)
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/assets/graphics/badge_obtainium.png" width="220" alt="Get it on Obtainium"></a>
 
 **Android 8.0+** · 64-bit ARM or x86 · Solo · Offline
 
-**With [Obtainium](https://github.com/ImranR98/Obtainium)**, tap the green button on your phone.
+**With [Obtainium](https://github.com/ImranR98/Obtainium)**, tap the Obtainium badge on your phone.
 If the link doesn’t open, choose **Add app** in Obtainium and paste this repository URL.
 
 ```text
@@ -28,6 +28,8 @@ You can keep the preview installed. It has separate settings.
 3. **Layout A** uses the top of the pad to jump. **Layout B** gives you a separate Jump button. Hold either through the serve.
 4. **Wait for the ball.** Tapping ⚡ during the countdown won’t save a hit for later.
 
+### Practice
+
 | Want to… | Open |
 | :--- | :--- |
 | Switch sides or tune the pad | **Back → Touch controls** for pad position, size, opacity and sensitivity |
@@ -38,7 +40,7 @@ You can keep the preview installed. It has separate settings.
 
 ## Linux
 
-[![Find Linux builds](buttons/linux.svg)](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)
+<a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img src="buttons/linux.svg" width="220" alt="Download for Linux"></a>
 
 **x86_64** · Solo or two players · Offline
 
@@ -51,12 +53,12 @@ Changing language on Linux keeps your score and position.
 
 ## Web
 
-**Looking for a quick match?** [Play Kyutae Lee’s original browser implementation](https://gorisanson.github.io/pikachu-volleyball/en/).
-That edition has its own menus and controls.
+**Android & Linux Edition** · Keyboard · One or two players
 
-**For this edition**, [start the web build](README.md#web) and open your preferred language.
-On HTTPS or localhost, let the first load finish before going offline. Supported browsers can also install the game.
-The desktop controls below apply to this edition.
+<a href="https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/"><img src="buttons/web.svg" width="220" alt="Open this edition on GitHub Pages"></a>
+
+The browser link needs the first [Pages deployment](web.md). Until then, [run this edition locally](README.md#web).
+Once loaded, use the pause menu to switch languages. Let the first download finish before going offline.
 
 ## Keyboard
 

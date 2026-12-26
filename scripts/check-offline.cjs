@@ -51,7 +51,7 @@ async function exercise() {
   const load = async (locale) => {
     await new Promise((resolve) => {
       frame.onload = resolve;
-      frame.src = '/game/' + locale + '/';
+      frame.src = '/Pikachu-Volleyball-Android-Linux/' + locale + '/';
     });
     await wait(() => find('#pv-menu-trigger'), 'Game startup: ' + locale);
   };
@@ -144,8 +144,8 @@ const server = createServer((req, res) => {
     process.exitCode = 1;
     return res.end();
   }
-  const file = req.url.slice('/game/'.length).replace(/\/$/, '/index.html');
-  if (!req.url.startsWith('/game/') || !files.includes(file) || mode === 'offline') {
+  const file = req.url.slice('/Pikachu-Volleyball-Android-Linux/'.length).replace(/\/$/, '/index.html');
+  if (!req.url.startsWith('/Pikachu-Volleyball-Android-Linux/') || !files.includes(file) || mode === 'offline') {
     return res.writeHead(503).end();
   }
   res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');

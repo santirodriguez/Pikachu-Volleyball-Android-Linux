@@ -9,16 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux"><img src="docs/buttons/android.svg" width="200" alt="Add this repository to Obtainium on Android"></a>
-  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img src="docs/buttons/linux.svg" width="200" alt="Find the Linux AppImage in Releases"></a>
-  <a href="docs/play.md#web"><img src="docs/buttons/web.svg" width="200" alt="Web guide and browser editions"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/assets/graphics/badge_obtainium.png" width="220" alt="Get it on Obtainium"></a>
+  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img src="docs/buttons/linux.svg" width="220" alt="Download the Linux AppImage"></a>
+  <a href="docs/play.md#web"><img src="docs/buttons/web.svg" width="220" alt="Play the web edition"></a>
 </p>
 
 <p align="center">
-  <a href="docs/play.md#android">Manual APK</a> ·
-  <a href="docs/play.md#linux">Linux setup</a> ·
-  <a href="#controls">Controls</a> ·
-  <a href="docs/screenshots/README.md">Gallery</a>
+  <a href="docs/play.md#android">APK</a> · <a href="docs/play.md#linux">Linux setup</a> · <a href="docs/screenshots/README.md">Gallery</a>
 </p>
 
 <p align="center">
@@ -28,46 +25,42 @@
 
 ## Controls
 
-### 🟢 Android
+| 🟢 Android | 🟡 Linux & 🔵 Web |
+| :--- | :--- |
+| **Play** · You’re on the right | <kbd>Enter</kbd> · Solo on the right |
+| **↖ ↗** · Jump toward the ball | <kbd>↓</kbd> + <kbd>Enter</kbd> · Two players |
+| **⚡** · Spike in midair | <kbd>↑</kbd> then <kbd>Enter</kbd> · Spike on the right |
 
-Tap **Play**. You’re on the right, facing the computer. Your thumbs have two jobs.
-
-| 🕹️ Steer | ↖️ Jump | ⚡ Spike |
-| :--- | :--- | :--- |
-| Roll your thumb from the center toward the ball. | Hold a diagonal during **Ready** to jump at the serve. | Tap ⚡ in midair, just as you reach the ball. |
-
-Prefer a separate **Jump** button? Pick **layout B**. Press **Back** to pause.
-
-[Touch settings, Gold and practice →](docs/play.md#touch)
-
-### 🟡 Linux & 🔵 Web
-
-**Solo** · Press <kbd>Enter</kbd> during the intro. You’re on the right.<br>
-**Two players** · Hold <kbd>↓</kbd> and press <kbd>Enter</kbd>. One keyboard. Try to stay friends.
-
-| | Move | Jump | Hit |
-| :--- | :---: | :---: | :---: |
-| **Left** | <kbd>D</kbd> <kbd>G</kbd> | <kbd>R</kbd> | <kbd>Z</kbd> |
-| **Right** | <kbd>←</kbd> <kbd>→</kbd> | <kbd>↑</kbd> | <kbd>Enter</kbd> |
-
-**Spike** in the air. **Dive** by moving and hitting on the ground. **Pause** with <kbd>Esc</kbd> or <kbd>P</kbd>.
-
-[All keys and shortcuts →](docs/play.md#keyboard)
+<p align="center">
+  <a href="docs/play.md#touch"><img src="docs/buttons/android.svg" width="164" alt="Touch controls"></a>
+  <a href="docs/play.md#keyboard"><img src="docs/buttons/keys.svg" width="164" alt="Keyboard"></a>
+  <a href="docs/play.md#practice"><img src="docs/buttons/practice.svg" width="164" alt="Gold and practice"></a>
+</p>
 
 ## Quick guides
 
-[English](docs/releases/v1.0.0.md#english) · [Español](docs/releases/v1.0.0.md#español) · [Català](docs/releases/v1.0.0.md#català) · [한국어](docs/releases/v1.0.0.md#한국어) · [日本語](docs/releases/v1.0.0.md#日本語) · [中文](docs/releases/v1.0.0.md#中文)
+<p align="center">
+  <a href="docs/releases/v1.0.0.md#english"><img src="docs/flags/en.svg" width="21" alt="">&nbsp;<strong>English</strong></a>
+  <a href="docs/releases/v1.0.0.md#español"><img src="docs/flags/es-ar.svg" width="21" alt="">&nbsp;<strong>Español</strong></a>
+  <a href="docs/releases/v1.0.0.md#català"><img src="docs/flags/ca.svg" width="21" alt="">&nbsp;<strong>Català</strong></a><br>
+  <a href="docs/releases/v1.0.0.md#한국어"><img src="docs/flags/ko.svg" width="21" alt="">&nbsp;<strong>한국어</strong></a>
+  <a href="docs/releases/v1.0.0.md#日本語"><img src="docs/flags/ja.svg" width="21" alt="">&nbsp;<strong>日本語</strong></a>
+  <a href="docs/releases/v1.0.0.md#中文"><img src="docs/flags/zh.svg" width="21" alt="">&nbsp;<strong>中文</strong></a>
+</p>
 
-[Release notes · 1.0.0](docs/releases/v1.0.0.md) · [Build and test](docs/README.md) · [Downloads](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases)
+<p align="center">
+  <a href="docs/README.md">Build</a> · <a href="CREDITS.md">Full credits</a>
+</p>
 
-## Credits
+<details>
+<summary><strong>Credits · The people behind the game</strong></summary>
 
-I grew up playing this game. Thanks to the people who made it possible to keep playing.
+**Original game (1997)** · SACHI SOFT / SAWAYAKAN Programmers and Satoshi Takenouchi<br>
+**JavaScript** · [Kyutae Lee and contributors](https://github.com/gorisanson/pikachu-volleyball)<br>
+**Android & Linux** · [Santiago Rodríguez](https://santiagorodriguez.com)
 
-- **1997 original** · SACHI SOFT / SAWAYAKAN Programmers and Satoshi Takenouchi
-- **[JavaScript reimplementation](https://github.com/gorisanson/pikachu-volleyball)** · Kyutae Lee and contributors
-- **Android & Linux Edition** · [Santiago Rodríguez](https://santiagorodriguez.com)
+</details>
 
-[Full credits](CREDITS.md) · [License scope](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Release notes · 1.0.0](docs/releases/v1.0.0.md) · [License scope](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 <sub>Unofficial fan project. Not affiliated with or endorsed by the Pokémon rights holders.</sub>

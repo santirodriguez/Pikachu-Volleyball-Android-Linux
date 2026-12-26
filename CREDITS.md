@@ -11,8 +11,7 @@ Pikachu Volleyball in 1997.
 
 Kyutae Lee (gorisanson) reverse engineered the game and built the
 [JavaScript implementation](https://github.com/gorisanson/pikachu-volleyball).
-The [upstream browser edition](https://gorisanson.github.io/pikachu-volleyball/en/)
-and its contributors laid the groundwork for this edition.
+His work and the contributions of the browser project made this edition possible.
 
 ## Android and Linux
 
