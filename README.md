@@ -25,7 +25,7 @@
 
 ## Controls
 
-| 🟢 Android | 🟡 Linux & 🔵 Web |
+| 📱 Android | 🐧 Linux & 🌐 Web |
 | :--- | :--- |
 | **Play** · You’re on the right | <kbd>Enter</kbd> · Solo on the right |
 | **↖ ↗** · Jump toward the ball | <kbd>↓</kbd> + <kbd>Enter</kbd> · Two players |
@@ -40,16 +40,12 @@
 ## Quick guides
 
 <p align="center">
-  <a href="docs/releases/v1.0.0.md#english"><img src="docs/flags/en.svg" width="21" alt="">&nbsp;<strong>English</strong></a>
-  <a href="docs/releases/v1.0.0.md#español"><img src="docs/flags/es-ar.svg" width="21" alt="">&nbsp;<strong>Español</strong></a>
-  <a href="docs/releases/v1.0.0.md#català"><img src="docs/flags/ca.svg" width="21" alt="">&nbsp;<strong>Català</strong></a><br>
-  <a href="docs/releases/v1.0.0.md#한국어"><img src="docs/flags/ko.svg" width="21" alt="">&nbsp;<strong>한국어</strong></a>
-  <a href="docs/releases/v1.0.0.md#日本語"><img src="docs/flags/ja.svg" width="21" alt="">&nbsp;<strong>日本語</strong></a>
-  <a href="docs/releases/v1.0.0.md#中文"><img src="docs/flags/zh.svg" width="21" alt="">&nbsp;<strong>中文</strong></a>
-</p>
-
-<p align="center">
-  <a href="docs/README.md">Build</a> · <a href="CREDITS.md">Full credits</a>
+  <a href="docs/releases/v1.0.0.md#english"><img src="docs/buttons/en.svg" width="124" alt="English"></a>
+  <a href="docs/releases/v1.0.0.md#español"><img src="docs/buttons/es-ar.svg" width="124" alt="Español"></a>
+  <a href="docs/releases/v1.0.0.md#català"><img src="docs/buttons/ca.svg" width="124" alt="Català"></a>
+  <a href="docs/releases/v1.0.0.md#한국어"><img src="docs/buttons/ko.svg" width="124" alt="한국어"></a>
+  <a href="docs/releases/v1.0.0.md#日本語"><img src="docs/buttons/ja.svg" width="124" alt="日本語"></a>
+  <a href="docs/releases/v1.0.0.md#中文"><img src="docs/buttons/zh.svg" width="124" alt="中文"></a>
 </p>
 
 <details>
@@ -59,8 +55,10 @@
 **JavaScript** · [Kyutae Lee and contributors](https://github.com/gorisanson/pikachu-volleyball)<br>
 **Android & Linux** · [Santiago Rodríguez](https://santiagorodriguez.com)
 
+[Full credits](CREDITS.md)
+
 </details>
 
-[Release notes · 1.0.0](docs/releases/v1.0.0.md) · [License scope](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Release notes · 1.0.0](docs/releases/v1.0.0.md) · [Build guide](docs/README.md) · [License scope](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 <sub>Unofficial fan project. Not affiliated with or endorsed by the Pokémon rights holders.</sub>

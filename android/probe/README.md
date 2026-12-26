@@ -230,12 +230,12 @@ keeps jump on its separate button.
 Use the language row to cycle through the six options.
 
 <p align="center">
-  <a href="../../docs/releases/v1.0.0.md#english"><img src="../../docs/flags/en.svg" width="21" alt="">&nbsp;<strong>English</strong></a>
-  <a href="../../docs/releases/v1.0.0.md#español"><img src="../../docs/flags/es-ar.svg" width="21" alt="">&nbsp;<strong>Español</strong></a>
-  <a href="../../docs/releases/v1.0.0.md#català"><img src="../../docs/flags/ca.svg" width="21" alt="">&nbsp;<strong>Català</strong></a><br>
-  <a href="../../docs/releases/v1.0.0.md#한국어"><img src="../../docs/flags/ko.svg" width="21" alt="">&nbsp;<strong>한국어</strong></a>
-  <a href="../../docs/releases/v1.0.0.md#日本語"><img src="../../docs/flags/ja.svg" width="21" alt="">&nbsp;<strong>日本語</strong></a>
-  <a href="../../docs/releases/v1.0.0.md#中文"><img src="../../docs/flags/zh.svg" width="21" alt="">&nbsp;<strong>中文</strong></a>
+  <a href="../../docs/releases/v1.0.0.md#english"><img src="../../docs/buttons/en.svg" width="124" alt="English"></a>
+  <a href="../../docs/releases/v1.0.0.md#español"><img src="../../docs/buttons/es-ar.svg" width="124" alt="Español"></a>
+  <a href="../../docs/releases/v1.0.0.md#català"><img src="../../docs/buttons/ca.svg" width="124" alt="Català"></a>
+  <a href="../../docs/releases/v1.0.0.md#한국어"><img src="../../docs/buttons/ko.svg" width="124" alt="한국어"></a>
+  <a href="../../docs/releases/v1.0.0.md#日本語"><img src="../../docs/buttons/ja.svg" width="124" alt="日本語"></a>
+  <a href="../../docs/releases/v1.0.0.md#中文"><img src="../../docs/buttons/zh.svg" width="124" alt="中文"></a>
 </p>
 
 The first launch follows the device language when
