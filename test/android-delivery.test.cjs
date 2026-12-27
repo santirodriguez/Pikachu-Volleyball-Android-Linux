@@ -15,7 +15,7 @@ const workflow = fs.readFileSync(
 
 test('private Android upload contains only ciphertext', () => {
   const uploads = workflow
-    .split(/^      - /m)
+    .split(/^ {6}- /m)
     .filter((s) => s.includes('actions/upload-artifact@'));
   assert.equal(uploads.length, 2);
   const [encrypted, plain] = uploads;
