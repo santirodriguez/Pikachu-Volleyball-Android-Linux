@@ -8,12 +8,17 @@ on:
         required: true
         type: string
       mode:
-        description: Verification only or approved public APK upload
+        description: Verify, sign for encrypted delivery, or explicitly upload a public APK
         type: choice
         default: verify
         options:
           - verify
+          - sign-encrypted
           - sign-and-upload-public-apk
+      recipient_der:
+        description: Public RSA transport certificate (base64 DER, encrypted delivery only)
+        type: string
+        required: false
       unsigned_sha256:
         description: Unsigned SHA-256 from the verification run (required for signing)
         type: string
@@ -33,11 +38,33 @@ jobs:
       - name: Check approval target
         env:
           EXPECTED: ${{ inputs.expected_sha }}
+          MODE: ${{ inputs.mode }}
+          REVIEWED: ${{ inputs.unsigned_sha256 }}
+          RECIPIENT: ${{ inputs.recipient_der }}
         run: |
+          set -euo pipefail
           [[ "$EXPECTED" == "$GITHUB_SHA" && "$GITHUB_REF" == refs/heads/main ]]
+          case "$MODE" in
+            verify) [[ -z "$RECIPIENT" && -z "$REVIEWED" ]] ;;
+            sign-encrypted) [[ -n "$RECIPIENT" && "$REVIEWED" =~ ^[0-9a-f]{64}$ ]] ;;
+            sign-and-upload-public-apk) [[ -z "$RECIPIENT" && "$REVIEWED" =~ ^[0-9a-f]{64}$ ]] ;;
+            *) exit 1 ;;
+          esac
+      - name: Report signing configuration without passing secret values to the shell
+        env:
+          CONFIGURED: ${{ secrets.PIKACHU_RELEASE_KEYSTORE_B64 != '' && secrets.PIKACHU_RELEASE_STORE_PASSWORD != '' && secrets.PIKACHU_RELEASE_KEY_ALIAS != '' && secrets.PIKACHU_RELEASE_KEY_PASSWORD != '' }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          echo "All signing settings present: $CONFIGURED" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$MODE" == verify || "$CONFIGURED" == true ]]
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Validate encrypted delivery before signing
+        if: inputs.mode == 'sign-encrypted'
+        env:
+          RECIPIENT_DER: ${{ inputs.recipient_der }}
+        run: bash android/probe/private-delivery.sh prepare "$RUNNER_TEMP/transfer"
       - uses: actions/setup-node@v5
         with:
           node-version: 22.12.0
@@ -57,11 +84,11 @@ jobs:
           bash android/probe/ci-build.sh
           digest=$(sha256sum "$APK" | cut -d' ' -f1)
           printf 'Commit %s\n\nUnsigned SHA-256 %s\n' "$GITHUB_SHA" "$digest" >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$MODE" == sign-and-upload-public-apk ]]; then
+          if [[ "$MODE" != verify ]]; then
             [[ "$REVIEWED" == "$digest" ]]
           fi
       - name: Sign approved candidate
-        if: inputs.mode == 'sign-and-upload-public-apk'
+        if: inputs.mode == 'sign-encrypted' || inputs.mode == 'sign-and-upload-public-apk'
         env:
           PIKACHU_RELEASE_KEYSTORE_B64: ${{ secrets.PIKACHU_RELEASE_KEYSTORE_B64 }}
           PIKACHU_RELEASE_STORE_PASSWORD: ${{ secrets.PIKACHU_RELEASE_STORE_PASSWORD }}
@@ -71,11 +98,26 @@ jobs:
           mkdir -m 700 candidate
           bash android/probe/sign-release.sh "$APK" "candidate/$NAME.apk"
       - name: Verify final package
-        if: inputs.mode == 'sign-and-upload-public-apk'
+        if: inputs.mode == 'sign-encrypted' || inputs.mode == 'sign-and-upload-public-apk'
         run: |
           bash android/probe/verify.sh "candidate/$NAME.apk" release
           cd candidate
           sha256sum "$NAME.apk" | tee "$NAME.apk.sha256" >> "$GITHUB_STEP_SUMMARY"
+      - name: Encrypt the verified APK
+        if: inputs.mode == 'sign-encrypted'
+        run: |
+          bash android/probe/private-delivery.sh encrypt "$RUNNER_TEMP/transfer" "candidate/$NAME.apk" "$RUNNER_TEMP/android.apk.cms"
+          sha256sum "candidate/$NAME.apk"
+          rm -f "candidate/$NAME.apk" "candidate/$NAME.apk.sha256"
+      - name: Upload ciphertext only
+        if: inputs.mode == 'sign-encrypted'
+        uses: actions/upload-artifact@v6
+        with:
+          name: Android-encrypted-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/android.apk.cms
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
       - uses: actions/upload-artifact@v6
         if: inputs.mode == 'sign-and-upload-public-apk'
         with:
