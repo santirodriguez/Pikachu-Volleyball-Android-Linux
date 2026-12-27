@@ -1,4 +1,4 @@
-# v3 Manual AppImage QA
+# Android & Linux Edition · AppImage checks
 
 ## Purpose
 
@@ -114,6 +114,7 @@ Open each supported locale and inspect gameplay plus the pause/menu surface:
 
 ### External links and security-facing behavior
 
+- [ ] Compare the version in About with the root `package.json` in all six languages. Verify that the source link opens the Android & Linux Edition repository.
 - [ ] On Linux, click each About link and compare its destination with Copy URL.
       Check keyboard navigation across both columns. With both desktop openers
       unavailable, verify localized feedback and resume the match.

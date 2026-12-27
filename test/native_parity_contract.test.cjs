@@ -79,7 +79,6 @@ test('native parity freezes menu confirm keys and locale normalization', () => {
     'Enter',
     'NumpadEnter',
     'KeyZ',
-    'ShiftLeft',
     'ControlRight',
   ]);
   assert.equal(menuModule.wrapIndex(-1, 5), 4);
@@ -224,7 +223,7 @@ test('native menu reuses production locale/control policy and exact link allowli
   assert.match(source, /https:\/\/santiagorodriguez\.com/);
   assert.match(
     source,
-    /https:\/\/github\.com\/santirodriguez\/pikachu-volleyball/
+    /https:\/\/github\.com\/santirodriguez\/Pikachu-Volleyball-Android-Linux/
   );
   assert.match(
     source,
@@ -401,8 +400,8 @@ test('native confirmation actions remain horizontally inside the modal card', ()
 });
 
 
-test('Phase 1 uses the Linux display name while preserving compatibility identity', () => {
-  const productName = 'Pikachu Volleyball for Linux';
+test('Native and Web apps share the short display name while preserving compatibility identity', () => {
+  const productName = 'Pikachu Volleyball';
   const host = read('desktop/native/native_main.c');
   const accessibility = read('desktop/native/native_accessibility.c');
   const startup = read('desktop/native/native_startup.c');
@@ -413,30 +412,30 @@ test('Phase 1 uses the Linux display name while preserving compatibility identit
     'scripts/validate-phase5-production-accessibility.py'
   );
 
-  assert.match(host, /kWindowTitle = "Pikachu Volleyball for Linux"/);
+  assert.match(host, /kWindowTitle = "Pikachu Volleyball"/);
   assert.match(
     host,
     /SDL_GetPrefPath\("santirodriguez", "Pikachu Volleyball"\)/
   );
-  assert.match(accessibility, /Pikachu Volleyball for Linux/);
-  assert.match(startup, /Pikachu Volleyball for Linux/);
-  assert.match(packaging, /Name=Pikachu Volleyball for Linux/);
+  assert.match(accessibility, /"Pikachu Volleyball"/);
+  assert.match(startup, /"Pikachu Volleyball"/);
+  assert.match(packaging, /^Name=Pikachu Volleyball$/m);
   assert.match(packaging, /Pikachu-Volleyball-Native-x86_64\.AppImage/);
-  assert.match(strings, /PRODUCT_NAME = 'Pikachu Volleyball for Linux'/);
-  assert.match(readme, /<h1 align="center">Pikachu Volleyball for Linux<\/h1>/);
+  assert.match(strings, /PRODUCT_NAME = 'Pikachu Volleyball'/);
   assert.match(
-    productionAccessibility,
-    /WINDOW_NAME = "Pikachu Volleyball for Linux"/
+    readme,
+    /<h1 align="center">Pikachu Volleyball - Android &amp; Linux Edition<\/h1>/
   );
+  assert.match(productionAccessibility, /WINDOW_NAME = "Pikachu Volleyball"/);
 
   for (const locale of ['en', 'es-ar', 'ca', 'ko', 'ja', 'zh']) {
     const manifest = JSON.parse(read(`src/${locale}/manifest.json`));
     const html = read(`src/${locale}/index.html`);
     assert.equal(manifest.name, productName);
-    assert.match(html, /<title>Pikachu Volleyball for Linux<\/title>/);
+    assert.match(html, /<title>Pikachu Volleyball<\/title>/);
     assert.match(
       html,
-      /apple-mobile-web-app-title" content="Pikachu Volleyball for Linux"/
+      /apple-mobile-web-app-title" content="Pikachu Volleyball"/
     );
   }
 });

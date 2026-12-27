@@ -1,7 +1,7 @@
 {
   "name": "pikachu-volleyball",
-  "version": "3.0.2",
-  "description": "Pikachu Volleyball implemented in JavaScript by reverse engineering the original game",
+  "version": "1.0.0",
+  "description": "Pikachu Volleyball - Android & Linux Edition with offline native play and a browser version",
   "private": true,
   "scripts": {
     "test": "npm run quality:check",
@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/santirodriguez/pikachu-volleyball.git"
+    "url": "git+https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux.git"
   },
   "keywords": [
     "game"
@@ -24,21 +24,21 @@
   "author": "Kyutae Lee",
   "license": "UNLICENSED",
   "bugs": {
-    "url": "https://github.com/santirodriguez/pikachu-volleyball/issues"
+    "url": "https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/issues"
   },
-  "homepage": "https://github.com/santirodriguez/pikachu-volleyball#readme",
+  "homepage": "https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux#readme",
   "devDependencies": {
     "clean-webpack-plugin": "^4.0.0",
-    "copy-webpack-plugin": "^11.0.0",
+    "copy-webpack-plugin": "^14.0.0",
     "eslint": "^8.17.0",
     "eslint-plugin-prettier": "^4.0.0",
     "html-webpack-plugin": "^5.5.0",
     "prettier": "^2.6.2",
-    "webpack": "^5.76.0",
-    "webpack-cli": "^4.9.2",
-    "webpack-dev-server": "^4.9.1",
+    "webpack": "^5.114.4",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.7",
     "webpack-merge": "^5.8.0",
-    "workbox-webpack-plugin": "^6.5.3"
+    "workbox-webpack-plugin": "^7.4.1"
   },
   "dependencies": {
     "@pixi/canvas-display": "^6.4.2",
@@ -56,5 +56,12 @@
     "@pixi/sprite-animated": "^6.4.2",
     "@pixi/spritesheet": "^6.4.2",
     "@pixi/ticker": "^6.4.2"
+  },
+  "overrides": {
+    "websocket-driver": "0.8.3",
+    "renderkid": {
+      "css-select": "7.0.0",
+      "htmlparser2": "12.0.0"
+    }
   }
 }

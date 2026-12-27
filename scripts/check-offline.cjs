@@ -9,6 +9,8 @@ const { createServer } = require('node:http');
 const { tmpdir } = require('node:os');
 const { extname, join } = require('node:path');
 
+const { version } = require('../package.json');
+const base = '/Pikachu-Volleyball-Android-Linux/';
 const sw = readFileSync('dist/sw.js', 'utf8');
 const files = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())
@@ -20,16 +22,23 @@ for (const file of files) {
 for (const file of ['images/menu-sunset.png', 'images/language-flags.png', 'sounds/bgm.mp3']) {
   assert.ok(files.includes('resources/assets/' + file), 'Missing asset: ' + file);
 }
+const notices = readFileSync('dist/third-party-notices.txt', 'utf8');
+for (const name of ['@pixi/core', 'earcut', 'eventemitter3', 'workbox-core']) {
+  const license = readFileSync('node_modules/' + name + '/LICENSE', 'utf8');
+  assert.ok(notices.includes(license.replace(/\r\n/g, '\n').trim()), name);
+}
+assert.ok(sw.includes('third-party-notices.txt'), 'Notices missing from precache');
 console.log('Production precache inventory passed.');
 
-const chrome = '/usr/bin/google-chrome';
+const chrome = process.env.PV_CHROME_PATH || '/usr/bin/google-chrome';
 if (!existsSync(chrome)) {
+  assert.ok(!process.env.PV_CHROME_PATH, 'Browser not found at PV_CHROME_PATH: ' + chrome);
   console.log('Browser smoke skipped. Google Chrome for Linux is unavailable.');
   return;
 }
 
 // Keep the test page outside the worker scope so it can cut off the origin.
-async function exercise() {
+async function exercise(projectPath, expectedVersion) {
   let frame = document.createElement('iframe');
   document.body.appendChild(frame);
   const wait = async (condition, label, timeout = 10000) => {
@@ -44,18 +53,43 @@ async function exercise() {
   const load = async (locale) => {
     await new Promise((resolve) => {
       frame.onload = resolve;
-      frame.src = '/game/' + locale + '/';
+      frame.src = projectPath + locale + '/';
     });
     await wait(() => find('#pv-menu-trigger'), 'Game startup: ' + locale);
   };
   await load('en');
-  await frame.contentWindow.navigator.serviceWorker.ready;
+  const worker = await frame.contentWindow.navigator.serviceWorker.ready;
+  if (worker.scope !== location.origin + projectPath) throw new Error('Wrong worker scope');
   await fetch('/offline');
   for (const locale of ['es-ar', 'ko', 'ja', 'zh', 'ca', 'en']) {
     await load(locale);
     if (!frame.contentWindow.navigator.serviceWorker.controller) throw new Error(locale);
     find('#pv-menu-trigger').click();
     await wait(() => find('#pv-menu-overlay:not([hidden])'), 'Menu: ' + locale);
+    find('[data-nav-id="about"]').click();
+    await wait(() => find('.pv-menu-about-copy'), 'About: ' + locale);
+    const kicker = find('.pv-menu-kicker').textContent.trim();
+    if (kicker !== 'ANDROID & LINUX · v' + expectedVersion) {
+      throw new Error('Incorrect version in ' + locale + ': ' + kicker);
+    }
+    const updates = find('.pv-menu-history');
+    if (!updates || updates.href !== location.origin + projectPath + locale + '/update-history/') {
+      throw new Error('History URL: ' + locale);
+    }
+    const history = await frame.contentWindow.fetch(updates.href);
+    const page = new DOMParser().parseFromString(await history.text(), 'text/html');
+    const active = page.querySelector('.languages [aria-current="page"]');
+    if (active?.lang !== locale || page.querySelectorAll('.languages i').length !== 6) {
+      throw new Error('History language selector: ' + locale);
+    }
+    const link = page.querySelector('a[href="../../third-party-notices.txt"]');
+    if (!history.ok || !link?.textContent.trim()) throw new Error('Notice link: ' + locale);
+    const notices = await frame.contentWindow.fetch(
+      new URL(link.getAttribute('href'), history.url)
+    );
+    if (!notices.ok || !(await notices.text()).includes('workbox-core@')) {
+      throw new Error('Offline notices: ' + locale);
+    }
     for (const file of ['images/menu-sunset.png', 'images/language-flags.png', 'sounds/bgm.mp3']) {
       const response = await frame.contentWindow.fetch('../resources/assets/' + file);
       if (!response.ok || !(await response.arrayBuffer()).byteLength) throw new Error(file);
@@ -107,9 +141,9 @@ let passed = false;
 const server = createServer((req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.url === '/') {
-    res.setHeader('Content-Type', 'text/html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.end('<!doctype html><body><script>(' + exercise.toString() +
-      ')().then(() => fetch("/pass"), error => fetch("/fail", {method:"POST",body:String(error)}))</script>');
+      ')(' + JSON.stringify(base) + ',' + JSON.stringify(version) + ').then(() => fetch("/pass"), error => fetch("/fail", {method:"POST",body:String(error)}))</script>');
   }
   if (req.url === '/offline' || req.url === '/upgrade') {
     mode = req.url.slice(1);
@@ -127,8 +161,8 @@ const server = createServer((req, res) => {
     process.exitCode = 1;
     return res.end();
   }
-  const file = req.url.slice('/game/'.length).replace(/\/$/, '/index.html');
-  if (!req.url.startsWith('/game/') || !files.includes(file) || mode === 'offline') {
+  const file = req.url.slice(base.length).replace(/\/$/, '/index.html');
+  if (!req.url.startsWith(base) || !files.includes(file) || mode === 'offline') {
     return res.writeHead(503).end();
   }
   res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');

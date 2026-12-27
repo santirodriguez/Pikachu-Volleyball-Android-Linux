@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 250" width="646" height="250" role="img" aria-label="PLAY IN YOUR Browser">
+  <rect x="44" y="44" width="558" height="162" rx="18" fill="#000" stroke="#999" stroke-width="4"/>
+  <g fill="#69ccff">
+    <rect x="72" y="77" width="114" height="96" rx="13"/>
+    <path fill="#09151f" d="M80 103H178V160Q178 165 173 165H85Q80 165 80 160Z"/>
+    <g fill="#09151f"><circle cx="88" cy="90" r="4"/><circle cx="101" cy="90" r="4"/><circle cx="114" cy="90" r="4"/></g>
+    <path d="M116 115Q116 112 119 114L150 132Q153 134 150 136L119 154Q116 156 116 153Z"/>
+  </g>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif">
+    <text x="210" y="96" font-size="35" font-weight="bold">PLAY IN YOUR</text>
+    <text x="207" y="174" font-size="87">Browser</text>
+  </g>
+</svg>

@@ -1,12 +1,23 @@
-# Linux screenshots
+# Linux gallery
 
-[Match](native-gameplay.png) · [Pause menu](native-menu.png) · [Restart confirmation](native-confirmation.png)
+[Back to the game](../../README.md) · [Desktop checks](../v3-manual-qa.md)
+
+These are original captures of the **3.0.2 Linux AppImage**. They show the previous
+branding. In the independent edition, open **About** to check the installed version.
+
+| First rally | Pause menu |
+| :---: | :---: |
+| [![The first rally](native-gameplay.png)](native-gameplay.png) | [![Pause menu at sunset](native-menu.png)](native-menu.png) |
+
+<details>
+<summary><strong>Restart confirmation</strong></summary>
 
 ![Restart confirmation with Cancel selected](native-confirmation.png)
 
+</details>
+
 ## Capture source
 
-All three frames came from the same 3.0.2 Linux x86_64 AppImage.
 [Build A](https://github.com/santirodriguez/Pikachu-Volleyball/actions/runs/50640472018/artifacts/17372201716)
 used [commit c09e421](https://github.com/santirodriguez/Pikachu-Volleyball/commit/c09e4216926338e6020d877190b2567ee3dc6740).
 

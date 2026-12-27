@@ -36,7 +36,7 @@ const ABOUT_LINKS = Object.freeze([
   }),
   Object.freeze({
     id: 'source',
-    url: 'https://github.com/santirodriguez/pikachu-volleyball',
+    url: 'https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux',
   }),
   Object.freeze({
     id: 'reverse',

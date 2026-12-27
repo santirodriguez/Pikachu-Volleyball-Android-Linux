@@ -16,11 +16,13 @@ function read(relativePath) {
 
 function loadMenuStrings() {
   const source = read('src/resources/js/integrated_menu_strings.js')
+    .replace(/^import packageInfo .*$/m, '')
     .replace(/\bexport\s+const\s+/g, 'const ')
     .replace(/\bexport\s+function\s+/g, 'function ');
   return new Function(
+    'packageInfo',
     `${source}; return { PRODUCT_NAME, getIntegratedMenuStrings };`
-  )();
+  )(JSON.parse(read('package.json')));
 }
 
 function loadNativeMenuState() {
@@ -268,8 +270,8 @@ test('Phase 2 resolves the targeted locale shell gaps', () => {
   assert.match(strings, /Prem Cop potent per jugar una revenja ràpida/);
   assert.match(strings, /按下强力击球键可快速再来一局/);
 
-  assert.match(spanish, /Jugá a Pikachu Volleyball en la web o en Linux/);
-  assert.match(spanish, /Si visitás directamente/);
+  assert.match(spanish, /Jugá a Pikachu Volleyball en Android, Linux o la web/);
+  assert.match(spanish, /Abrí el juego en otra pestaña/);
   assert.match(spanish, /¿Querés actualizar ahora\?/);
 
   assert.match(catalan, /Sembla que estàs jugant aquesta versió web/);
@@ -279,8 +281,8 @@ test('Phase 2 resolves the targeted locale shell gaps', () => {
     /It seems that you are playing this web version/
   );
 
-  assert.match(chinese, /在线玩皮卡丘排球/);
-  assert.match(chinese, /看起来你正在其他网站上游玩/);
+  assert.match(chinese, /在 Android、Linux 或网页上玩皮卡丘排球。/);
+  assert.match(chinese, /游戏嵌在另一个页面中/);
   assert.match(chinese, /正在加载游戏资源/);
   assert.doesNotMatch(chinese, /按下強力擊球鍵/);
 });
@@ -385,7 +387,7 @@ test('About routes every open and copy button to its own URL in all languages', 
   const { createNativeMenuState } = loadNativeMenuState();
   const urls = [
     'https://santiagorodriguez.com',
-    'https://github.com/santirodriguez/pikachu-volleyball',
+    'https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux',
     'https://github.com/gorisanson/pikachu-volleyball',
   ];
   const errors = new Set();
@@ -398,7 +400,13 @@ test('About routes every open and copy button to its own URL in all languages', 
     for (const code of ['ArrowUp', 'ArrowUp', 'Enter', 'ArrowRight', 'ArrowDown']) {
       menu.handleKey(code, true);
     }
-    const items = menu.getFrame().panelItems;
+    const frame = menu.getFrame();
+    assert.equal(
+      frame.panelKicker,
+      'ANDROID & LINUX · v' + JSON.parse(read('package.json')).version,
+      locale
+    );
+    const items = frame.panelItems;
     assert.equal(items.length, 6);
     assert.equal(items[3].focused, true);
     for (const item of items) {
@@ -413,4 +421,33 @@ test('About routes every open and copy button to its own URL in all languages', 
     assert.ok(menu.getFrame().visibleStatus);
   }
   assert.equal(errors.size, 6);
+});
+
+test('reverse Tab never activates Restart or Quit in a native dialog', () => {
+  const { createNativeMenuState } = loadNativeMenuState();
+  for (const locale of menuLogicModule.SUPPORTED_LOCALES) {
+    for (const arrow of ['ArrowDown', 'ArrowUp']) {
+      const commands = createCommands();
+      const menu = createNativeMenuState(commands.api, locale);
+      menu.open();
+      menu.handleKey(arrow, true);
+      menu.handleKey('Enter', true);
+      const focus = () =>
+        menu.getFrame().modal?.items.find((item) => item.focused)?.modalAction;
+      assert.equal(focus(), 'cancel');
+      menu.handleKey('Tab', true);
+      assert.equal(focus(), 'accept');
+      menu.handleKey('ShiftLeft', true, false, true);
+      assert.equal(focus(), 'accept');
+      menu.handleKey('Tab', true, false, true);
+      menu.handleKey('Tab', false, false, true);
+      menu.handleKey('ShiftLeft', false);
+      assert.equal(focus(), 'cancel');
+      menu.handleKey('Enter', true);
+      assert.equal(menu.getFrame().modal, null);
+      assert.equal(menu.isVisible(), true);
+      assert.equal(commands.events.restarted, 0);
+      assert.equal(commands.events.quit, 0);
+    }
+  }
 });

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 250" width="646" height="250" role="img" aria-label="DOWNLOAD FOR Linux">
+  <rect x="44" y="44" width="558" height="162" rx="18" fill="#000" stroke="#999" stroke-width="4"/>
+  <g fill="#111820" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+    <path d="M99 104C95 117 77 130 74 157Q73 170 92 156C102 191 156 191 166 156Q185 170 184 157C181 130 163 117 159 104Q158 68 129 68T99 104Z"/>
+    <ellipse cx="129" cy="143" rx="31" ry="33" fill="#fff"/>
+    <g fill="#fff" stroke="none"><ellipse cx="118" cy="97" rx="10" ry="13"/><ellipse cx="140" cy="97" rx="10" ry="13"/></g>
+    <g fill="#101820" stroke="none"><circle cx="121" cy="99" r="5"/><circle cx="137" cy="99" r="5"/></g>
+    <g fill="#ffcc42" stroke="#111820" stroke-width="3">
+      <path d="M111 112Q129 95 147 112Q129 131 111 112Z"/>
+      <path d="M85 176Q90 149 104 157L122 178Q121 190 85 176ZM173 176Q168 149 154 157L136 178Q137 190 173 176Z"/>
+    </g>
+  </g>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif">
+    <text x="210" y="96" font-size="35" font-weight="bold">DOWNLOAD FOR</text>
+    <text x="207" y="174" font-size="87">Linux</text>
+  </g>
+</svg>
