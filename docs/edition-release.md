@@ -30,7 +30,9 @@ Do not infer it from the highest tag or retag earlier releases.
    artifact expires after one day and the public upload after seven days.
 6. Publishing a release starts the Linux build from the tag. Verify the
    published AppImage against its own checksum and confirm the APK checksum
-   separately. Test both release links as a reader.
+   separately. Attach the tested APK and its matching `.apk.sha256` file.
+   Test both release links as a signed-out reader. Publishing a release
+   does not deploy the [web game](web.md).
 
 ## Historical downloads
 

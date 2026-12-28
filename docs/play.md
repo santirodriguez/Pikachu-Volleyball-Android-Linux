@@ -32,9 +32,9 @@ You can keep the preview installed. It has separate settings.
 
 | Want to… | Open |
 | :--- | :--- |
-| Switch sides or tune the pad | **Back → Touch controls** for pad position, size, opacity and sensitivity |
+| Move or tune the pad | **Back → Touch controls** changes the pad’s side, size, opacity and sensitivity. Your player stays on the right. |
 | Warm up without keeping score | **Free practice** |
-| Play for double points | **Options → Gold**. Land the ball on the moving gold strip. |
+| Play for double points | In **Options**, cycle the mode to **Gold**, then tap **Play**. Aim for the moving gold strip. |
 
 [Gamepad and keyboard on Android](../android/probe/README.md#external-controls) · [Android build guide](../android/probe/README.md)
 
@@ -53,13 +53,22 @@ Changing language on Linux keeps your score and position.
 
 ## Web
 
-**Android & Linux Edition** · Keyboard · One or two players
+**Keyboard · One or two players** · [Run locally](README.md#web)
 
-<a href="https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/"><img src="buttons/web.svg" width="220" alt="Open this edition on GitHub Pages"></a>
+The hosted game isn’t live yet. You can play this edition on your own computer.
+Once it opens, press **Enter** for solo play or hold **↓** and press **Enter** for two players.
 
-The browser link becomes available after the first [Pages deployment](web.md). You can also [run this edition locally](README.md#web).
-Press **Esc** to change languages. Open **About → What’s new** to see the update history in a new tab without leaving your match.
-Let the first load finish before going offline.
+Press **Esc** to change languages. **About → What’s new** opens the update history in a new tab.
+For offline play, let the production build finish loading while online.
+
+<details>
+<summary>Where will the hosted game live?</summary>
+
+The planned address is `https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/`
+
+The [Pages workflow](web.md) publishes the game separately from the Android and Linux downloads.
+
+</details>
 
 ## Keyboard
 

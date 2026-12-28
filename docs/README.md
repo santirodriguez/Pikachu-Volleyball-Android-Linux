@@ -16,20 +16,33 @@
 
 ## Web
 
-[Run the game on GitHub Pages](web.md) · [Offline play](play.md#web)
+[Keyboard controls](play.md#keyboard) · [Pages deployment](web.md)
 
-Use Node.js 22.12.0 and npm at the repository root. For a quick browser session, run
+**Play locally** · With Node.js 22.12.0 and npm installed, open a terminal in the repository root.
 
 ```sh
 npm ci
-npm run start
+npm run start -- --host 127.0.0.1 --port 8080
 ```
 
-Open one of these paths on the local server.
+Open `http://127.0.0.1:8080/`. The game starts in English.
+To start in another language, append its path. Press **Ctrl+C** in the terminal to stop the server.
 
 <img src="flags/en.svg" width="18" alt=""> `/en/` · <img src="flags/es-ar.svg" width="18" alt=""> `/es-ar/` · <img src="flags/ca.svg" width="18" alt=""> `/ca/` · <img src="flags/ko.svg" width="18" alt=""> `/ko/` · <img src="flags/ja.svg" width="18" alt=""> `/ja/` · <img src="flags/zh.svg" width="18" alt=""> `/zh/`
 
-For a production site, serve the contents of `dist/` over HTTPS.
+<details>
+<summary>Test offline play locally</summary>
+
+Stop the development server. With Python 3 installed, run these commands from the same directory.
+
+```sh
+npm run build:web
+python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:8081/` in a fresh browser profile. Wait for the first load to finish, reload once, then stop the server and reload again. The cached game should still open. Use HTTPS for a public installation.
+
+</details>
 
 ## Commands
 
