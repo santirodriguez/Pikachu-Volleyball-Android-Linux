@@ -78,18 +78,54 @@ under the release ID. Verify the final certificate before delivery.
 Pull requests targeting main build and verify an unsigned APK after
 the quality checks pass. This job has no signing step or artifact upload.
 
-Run Android candidate on main as the repository owner in
-`santirodriguez/Pikachu-Volleyball-Android-Linux`. Repository secrets
-must be configured separately in the new repository. Select `verify`
-and supply the full reviewed commit SHA. This mode uploads nothing.
-Review the unsigned SHA-256 in the summary and compare it with an
-independent build. After redistribution and signing approval, rerun
-on the same commit with `sign-and-upload-public-apk` and that digest.
-The four PIKACHU_RELEASE secrets are scoped to the signing step.
-Only the signed APK and its checksum are uploaded for seven days.
-Treat the artifact as public. No tag or GitHub Release is created.
-For a permanent download, attach the verified APK and checksum to
-the corresponding GitHub Release after separate publication approval.
+Run **Android candidate** as the repository owner on `main`. Use GitHub
+Actions for all production signing. Check the full commit and the recipient
+before starting. Workflow inputs and summaries are public.
+
+| Mode | Result |
+| --- | --- |
+| `verify` (default) | Checks the build and reports the unsigned SHA-256 and whether all four signing settings are present. No upload. |
+| `sign-encrypted` | Signs and verifies the APK. Uploads only encrypted bytes for one day. |
+| `sign-and-upload-public-apk` | Uploads the signed APK and checksum for seven days. Requires separate public distribution approval. |
+
+Start with `verify` and only the reviewed commit. Compare the unsigned
+digest with an independent build of that revision. Both signing modes
+require that commit and digest. Only the signing step receives the four
+secret values. The certificate check pins the original signing identity.
+No mode creates a tag or GitHub Release.
+
+#### Encrypted delivery
+
+The recipient generates a fresh transport key in a private directory outside
+the repository. This key is unrelated to the Android signing certificate.
+
+```sh
+umask 077
+openssl req -x509 -newkey rsa:3072 -nodes -days 2 -subj /CN=AndroidTransfer \
+  -keyout transfer.key -outform DER -out transfer.der
+openssl x509 -inform DER -in transfer.der -noout -fingerprint -sha256
+base64 -w0 transfer.der
+```
+
+Use the single base64 line from the **public certificate** as `recipient_der`
+only in encrypted mode. Never submit the private key, keystore or passwords
+as inputs. Keep the key until the verified download is saved.
+
+Extract the artifact into a new directory. Use OpenSSL 3 and the signed
+APK SHA-256 from the trusted run summary. On a decryption error discard
+the output, even if a file was created.
+
+```sh
+set -e
+: "${SIGNED_SHA256:?Set SIGNED_SHA256 from the run summary}"
+openssl cms -decrypt -binary -inform DER -in android.apk.cms \
+  -inkey transfer.key -out candidate.apk
+printf '%s  candidate.apk\n' "$SIGNED_SHA256" | sha256sum -c -
+apksigner verify --verbose --print-certs candidate.apk
+```
+
+Confirm one signer with the fingerprint pinned in `sign-release.sh` before
+installing. Keep the verified APK private until publication is approved.
 
 ### Touch checks
 

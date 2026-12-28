@@ -23,10 +23,11 @@ Do not infer it from the highest tag or retag earlier releases.
    candidate in verify mode on main. Compare the unsigned digest with an
    independent build of the same revision. Check that signing credentials
    are configured in this repository without exposing their values.
-5. Only after signing and distribution approval, select the signing mode
-   with that same revision and digest. Check the final certificate and
-   package. Attach the signed APK and checksum to the matching release
-   separately. The temporary Actions download expires after seven days.
+5. For private testing, use [encrypted delivery](../android/probe/README.md#encrypted-delivery)
+   on GitHub Actions with the same commit, digest and a fresh public
+   recipient certificate. Verify the downloaded APK and the original signer.
+   Public APK uploads require separate distribution approval. The encrypted
+   artifact expires after one day and the public upload after seven days.
 6. Publishing a release starts the Linux build from the tag. Verify the
    published AppImage against its own checksum and confirm the APK checksum
    separately. Test both release links as a reader.
