@@ -16,7 +16,7 @@
 
 ## Web
 
-[Keyboard controls](play.md#keyboard) · [Pages deployment](web.md)
+[Play in your browser](https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/) · [Keyboard controls](play.md#keyboard) · [Pages deployment](web.md)
 
 **Play locally** · With Node.js 22.12.0 and npm installed, open a terminal in the repository root.
 
@@ -58,7 +58,7 @@ The Linux app can import preferences from the 2.1 Electron edition. Gameplay run
 
 ## Archive
 
-[Project history](../CREDITS.md) · [Earlier Linux builds](https://github.com/santirodriguez/Pikachu-Volleyball/releases)
+[Project history](../CREDITS.md) · [Historical source tags](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/tags)
 
 <details>
 <summary><strong>Earlier releases and engineering records</strong></summary>
