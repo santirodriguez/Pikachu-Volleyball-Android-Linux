@@ -2,7 +2,7 @@
 <!-- Copyright (c) 2026 Santiago Rodriguez -->
 # Verifying an edition release
 
-The independent series starts at 1.0.0. The branch name release/3.1.0
+The independent series starts at 1.0.0. The [edition history](../CREDITS.md)
 records the candidate’s origin. Use the package version for builds.
 Do not infer it from the highest tag or retag earlier releases.
 
@@ -36,7 +36,7 @@ Do not infer it from the highest tag or retag earlier releases.
 
 ## Historical downloads
 
-Keep the existing historical release links working. Publishing an old release
+Link to archived notes and source tags in this repository. Publishing an old release
 again can run workflows from its tag. Review the tag and automation before
 any restoration. Preserve the original binaries and checksums.
 

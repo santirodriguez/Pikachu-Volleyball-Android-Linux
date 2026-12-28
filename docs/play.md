@@ -15,10 +15,9 @@ If the link doesn’t open, choose **Add app** in Obtainium and paste this repos
 https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux
 ```
 
-**By hand**, open [Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases) and look under **Assets** for the signed `.apk` and its `.apk.sha256` file.
+**By hand**, open [Releases](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases/latest) and look under **Assets** for the signed `.apk` and its `.apk.sha256` file.
 [Verify the download](#checksums), open the APK and follow the installer.
 
-Both options need a published APK. If you only see an AppImage, the Android build isn’t available in that release.
 You can keep the preview installed. It has separate settings.
 
 ### Touch
@@ -40,7 +39,7 @@ You can keep the preview installed. It has separate settings.
 
 ## Linux
 
-<a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img src="buttons/linux.svg" width="220" alt="Download for Linux"></a>
+<a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases/latest"><img src="buttons/linux.svg" width="220" alt="Download for Linux"></a>
 
 **x86_64** · Solo or two players · Offline
 
@@ -53,22 +52,13 @@ Changing language on Linux keeps your score and position.
 
 ## Web
 
-**Keyboard · One or two players** · [Run locally](README.md#web)
+[**Play in your browser**](https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/) · [Run locally](README.md#web)
 
-The hosted game isn’t live yet. You can play this edition on your own computer.
-Once it opens, press **Enter** for solo play or hold **↓** and press **Enter** for two players.
+**One keyboard, one or two players.** Press **Enter** during the intro for solo play.
+For two players, hold **↓** and press **Enter**. Try to stay friends.
 
-Press **Esc** to change languages. **About → What’s new** opens the update history in a new tab.
-For offline play, let the production build finish loading while online.
-
-<details>
-<summary>Where will the hosted game live?</summary>
-
-The planned address is `https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/`
-
-The [Pages workflow](web.md) publishes the game separately from the Android and Linux downloads.
-
-</details>
+Press **Esc** to pause or switch languages. **About → What’s new** opens the update history.
+For offline play, let the game finish loading online once, then reopen it in the same browser.
 
 ## Keyboard
 
@@ -117,4 +107,4 @@ Look for `OK` next to the file you downloaded. If verification fails, stop and c
 
 </details>
 
-[Back to the game](../README.md) · [Earlier Linux releases](https://github.com/santirodriguez/Pikachu-Volleyball/releases)
+[Back to the game](../README.md) · [Release history](README.md#archive)

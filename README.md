@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/assets/graphics/badge_obtainium.png" width="220" alt="Get it on Obtainium"></a>
-  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img src="docs/buttons/linux.svg" width="220" alt="Download the Linux AppImage"></a>
-  <a href="docs/play.md#web"><img src="docs/buttons/web.svg" width="220" alt="Run the game in a local browser"></a>
+  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases/latest"><img src="docs/buttons/linux.svg" width="220" alt="Download the Linux AppImage"></a>
+  <a href="https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/"><img src="docs/buttons/web.svg" width="220" alt="Play in your browser"></a>
 </p>
 
 <p align="center">
-  <a href="docs/play.md#android">Android APK</a> · <a href="docs/play.md#linux">Linux setup</a> · <a href="docs/screenshots/README.md">Gallery</a>
+  <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases/latest">Downloads</a> · <a href="docs/play.md">Installation &amp; checksums</a> · <a href="docs/screenshots/README.md">Gallery</a>
 </p>
 
 <p align="center">

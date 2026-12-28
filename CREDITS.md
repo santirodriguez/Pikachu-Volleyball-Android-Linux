@@ -16,13 +16,12 @@ His work and the contributions of the browser project made this edition possible
 ## Android and Linux
 
 [Santiago Rodríguez](https://santiagorodriguez.com) maintains the native editions, controls, integrated
-menus and localization. The [previous repository](https://github.com/santirodriguez/Pikachu-Volleyball)
-preserves the development discussions and earlier downloads. The current
-repository carries forward the Git history, including the original authors.
+menus and localization. This repository preserves the original commit history and author credits.
 
-[Android & Linux Edition 1.0.0](docs/releases/v1.0.0.md) builds on the
-[3.0.2 release](https://github.com/santirodriguez/Pikachu-Volleyball/releases/tag/v3.0.2)
-and the [3.1.0 candidate](https://github.com/santirodriguez/Pikachu-Volleyball/pull/102).
+[Android & Linux Edition 1.0.0](docs/releases/v1.0.0.md) combines the
+[3.0.2 Linux and web release](docs/releases/v3.0.2.md) with the
+[Android work developed as 3.1.0](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/commit/077de54f18280c04e882469f61857c460da9e643).
+The older tags belong to the previous release series.
 
 ## Rights and attribution
 
