@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/assets/graphics/badge_obtainium.png" width="220" alt="Get it on Obtainium"></a>
   <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases"><img src="docs/buttons/linux.svg" width="220" alt="Download the Linux AppImage"></a>
-  <a href="docs/play.md#web"><img src="docs/buttons/web.svg" width="220" alt="Play the web edition"></a>
+  <a href="docs/play.md#web"><img src="docs/buttons/web.svg" width="220" alt="Run the game in a local browser"></a>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/native-gameplay.png"><img src="docs/screenshots/native-gameplay.png" width="48%" alt="A rally above the net on the beach"></a>
+  <a href="docs/screenshots/native-gameplay.png"><img src="docs/screenshots/native-gameplay.png" width="48%" alt="The left player jumps for a spike on the beach"></a>
   <a href="docs/screenshots/native-menu.png"><img src="docs/screenshots/native-menu.png" width="48%" alt="Pause menu at sunset"></a>
 </p>
 
@@ -36,13 +36,13 @@
 
 ### Controls
 
-**First to 15 wins.** In solo play, you start on the right by default.
+**First to 15 wins** with the default settings. In solo play, you start on the right.
 
 #### 📱 Android
 
 Tap **Play** for an offline match. While **Ready** is on screen, hold **↖** or **↗** to jump as the ball goes up. Tap **⚡** in the air to spike.
 
-Prefer a separate jump button? Pick **Layout B**. Press **Back** to pause.
+Press **Back** to pause. Choose **Layout B** for a Jump button or **Touch controls** to move the pad. You still play on the right.
 
 ⭐ **Free practice** skips the score. In **Gold**, land the ball on the moving gold strip for two points.
 

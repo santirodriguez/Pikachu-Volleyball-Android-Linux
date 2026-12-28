@@ -2,8 +2,7 @@
 
 [Back to the game](../../README.md) · [Desktop checks](../v3-manual-qa.md)
 
-These are original captures of the **3.0.2 Linux AppImage**. They show the previous
-branding. In the independent edition, open **About** to check the installed version.
+Captured from the **1.0.0 Linux release candidate**. Pause with **Esc** and open **About** to check your installed version.
 
 | First rally | Pause menu |
 | :---: | :---: |
@@ -18,26 +17,18 @@ branding. In the independent edition, open **About** to check the installed vers
 
 ## Capture source
 
-[Build A](https://github.com/santirodriguez/Pikachu-Volleyball/actions/runs/50640472018/artifacts/17372201716)
-used [commit c09e421](https://github.com/santirodriguez/Pikachu-Volleyball/commit/c09e4216926338e6020d877190b2567ee3dc6740).
+[Release Candidate Readiness · build A](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/actions/runs/52148399850)
+used [commit 077de54](https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/commit/077de54f18280c04e882469f61857c460da9e643).
+The images above are stored in Git and remain available when the temporary build expires.
 
-AppImage SHA-256
+Candidate AppImage SHA-256
 
-`a33f66d03c608b5940852030ffb457d36e194df475f2ec958b28453a7494d503`
+`087be19cdd75accec0421d0b773da250082782c44ac9d758e94afe23c0a77ebd`
 
 ## Capture method
 
-Run the extracted AppRun with SDL dummy video and audio drivers and software
-rendering. Use a fresh, disposable `PV_NATIVE_PREFS_DIR` for each run.
-The self-test writes settings that can affect subsequent runs.
+- **First rally** · Run the extracted AppImage with SDL dummy video and audio, software rendering and fresh preferences. Send Enter during the intro and read the frame before presentation. The ball position can vary between runs.
+- **Pause and confirmation** · Use the [native builder](../../scripts/build-native-appimage.sh) self-test frames from the same build, `native-menu-framebuffer.bmp` and `native-menu-modal-framebuffer.bmp`.
 
-- **Match.** Send Enter during the intro to start solo play on the right.
-  Read the renderer immediately before presentation during the first rally.
-  The ball position can vary between runs.
-- **Menu and dialog.** Run `--self-test` with `PV_NATIVE_MENU_FRAMEBUFFER_PATH`
-  and `PV_NATIVE_MENU_MODAL_FRAMEBUFFER_PATH` set to separate BMP paths.
-  The self-test opens the English dark theme and selects Cancel by default.
-
-Encode each 1024 × 720 frame as RGB PNG without scaling or retouching.
-For device audio, window management and screen readers, see the
-[manual checks](../v3-manual-qa.md).
+All three images are lossless RGB PNGs at the original 1024 × 720 resolution.
+For desktop and accessibility checks, see the [manual walkthrough](../v3-manual-qa.md).

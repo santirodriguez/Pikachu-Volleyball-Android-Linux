@@ -171,6 +171,8 @@ Music and sound effects come from the same eight audio files as Linux. The older
 - Layout A jumps with the top of the directional pad. Layout B adds a
   separate Jump button with slide transfer to Hit. The circular pad
   highlights the active direction. The lightning button triggers Hit.
+  **Touch controls → Pad on left / Pad on right** swaps the pad and action buttons.
+  Your player stays on the right side of the court.
   The speaker setting toggles all game audio. Music loops during play
   at 20% gain. Stereo samples play at 35% gain with directional balance.
   Pause suspends playback and abandons focus. Resume continues the track.

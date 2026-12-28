@@ -34,8 +34,12 @@ Keep this evidence separate from the Linux AppImage gate. A successful
 build cannot confirm the signing certificate, audible playback or touch
 comfort on a phone. Record those checks against the tested build.
 
-Follow the [Android guide](../android/probe/README.md) for device checks,
-manual signing and artifact handling. The Linux release workflow attaches
+Run [Android candidate](../android/probe/README.md#github-actions) on the
+reviewed commit on `main`. Start with `verify` and check the unsigned digest.
+Use `sign-encrypted` for private delivery. GitHub Actions signs the APK.
+Check the signing certificate against the original fingerprint and compare
+the downloaded APK’s SHA-256 with the signed digest in the run summary.
+See the [device checks](../android/probe/README.md#one-device-check). The Linux release workflow attaches
 only the AppImage and its checksum. Android requires a separate approval
 and upload. Review [resource provenance](resource-provenance.md) for each
 distribution channel before uploading any public binary.
