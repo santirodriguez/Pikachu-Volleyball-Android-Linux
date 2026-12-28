@@ -15,7 +15,22 @@ const sw = readFileSync('dist/sw.js', 'utf8');
 const files = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())
   .map((entry) => join(entry.parentPath, entry.name).slice(5).replaceAll('\\', '/'));
+const discovery = ['social-preview.png', 'sitemap.xml'];
+for (const file of discovery) {
+  assert.ok(files.includes(file) && !sw.includes(file), 'Expected online-only asset: ' + file);
+}
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 for (const file of files) {
+  if (discovery.includes(file)) continue;
+  if (file.endsWith('index.html')) {
+    const html = readFileSync('dist/' + file, 'utf8');
+    const path = file === 'index.html' ? 'en/' : file.slice(0, -'index.html'.length);
+    const url = 'https://santirodriguez.github.io' + base + path;
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), file);
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), file);
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), file);
+    assert.equal(html.match(/hreflang=/g)?.length, 7, file);
+  }
   if (/^(sw|workbox-[\w-]+)\.js$/.test(file) || file.endsWith('.txt')) continue;
   assert.ok(sw.includes(file), 'Missing from precache: ' + file);
 }

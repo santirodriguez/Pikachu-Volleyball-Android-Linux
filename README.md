@@ -14,6 +14,8 @@
   <a href="https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/"><img src="docs/buttons/web.svg" width="220" alt="Play in your browser"></a>
 </p>
 
+<p align="center">The 1997 Windows classic, now on Android, Linux and the web. Six languages, one net.</p>
+
 <p align="center">
   <a href="https://github.com/santirodriguez/Pikachu-Volleyball-Android-Linux/releases/latest">Downloads</a> · <a href="docs/play.md">Installation &amp; checksums</a> · <a href="docs/screenshots/README.md">Gallery</a>
 </p>

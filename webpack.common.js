@@ -87,6 +87,12 @@ module.exports = {
     ),
     new WorkboxPlugin.GenerateSW({
       swDest: 'sw.js',
+      exclude: [
+        /^social-preview[.]png$/,
+        /^sitemap[.]xml$/,
+        /[.]map$/,
+        /^manifest.*[.]js$/,
+      ],
       cleanupOutdatedCaches: true,
       skipWaiting: false,
     }),
