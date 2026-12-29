@@ -15,6 +15,8 @@ The [local preview](README.md#web) and these checks do not deploy anything.
 [Open the game](https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/) · [Player guide](play.md#web)
 
 The project root opens English. GitHub Pages uses **GitHub Actions** as its source.
+
+The production build generates [a sitemap](https://santirodriguez.github.io/Pikachu-Volleyball-Android-Linux/sitemap.xml) and language links for the game and update history. Keep the Pages URL and translations in [pages-metadata.cjs](../scripts/pages-metadata.cjs) in sync with the site. When replacing [the preview](social-preview.png), also upload it in GitHub’s social preview settings. The preview and sitemap stay out of the offline cache.
 Only `dist/` is deployed. The service worker at the project root shares a cache across all six languages.
 
 1. Confirm distribution rights for the [game and assets](resource-provenance.md) and approval for the exact commit on `main`.
